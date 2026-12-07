@@ -72,8 +72,394 @@
       font-size: 1.72rem;
       margin-bottom: 8px;
       background: linear-gradient(90deg, #fffbeb, #fde68a, #f8fafc);
-      -webkit-
-        <script>
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      color: #cbd5e1;
+      font-size: 0.94rem;
+      margin-bottom: 20px;
+    }
+
+    .timer {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .time-box {
+      background: linear-gradient(160deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.95));
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 16px;
+      padding: 14px 6px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .num {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: #fbbf24;
+      display: block;
+    }
+
+    .label {
+      font-size: 0.8rem;
+      color: #94a3b8;
+      margin-top: 4px;
+      display: block;
+    }
+
+    .puzzles-box {
+      background: rgba(2, 6, 23, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 22px;
+      padding: 20px 14px;
+    }
+
+    .steps {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .step-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: rgba(30, 41, 59, 0.85);
+      color: #94a3b8;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.2s ease;
+    }
+
+    .step-pill.active {
+      background: #fbbf24;
+      color: #0f172a;
+      border-color: #fbbf24;
+    }
+
+    .step-pill.done {
+      background: rgba(6, 95, 70, 0.55);
+      color: #6ee7b7;
+      border-color: #34d399;
+    }
+
+    .puzzle-title {
+      font-size: 1.14rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #fef08a;
+    }
+
+    .puzzle-hint {
+      font-size: 0.88rem;
+      color: #94a3b8;
+      margin-bottom: 14px;
+      line-height: 1.6;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 300px;
+      margin: 0 auto 12px;
+    }
+
+    .tile {
+      aspect-ratio: 1 / 1;
+      border-radius: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: linear-gradient(145deg, #1e293b, #0f172a);
+      color: #f8fafc;
+      font-size: 1.25rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.28);
+    }
+
+    .tile:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: #fbbf24;
+    }
+
+    .tile.flash {
+      background: linear-gradient(145deg, #fbbf24, #f59e0b);
+      color: #0f172a;
+      border-color: #fef08a;
+      box-shadow: 0 0 18px rgba(251, 191, 36, 0.55);
+    }
+
+    .tile.solved {
+      background: linear-gradient(145deg, #059669, #065f46);
+      border-color: #34d399;
+      color: #ecfdf5;
+    }
+
+    .tile.wrong {
+      background: linear-gradient(145deg, #dc2626, #7f1d1d);
+      border-color: #f87171;
+    }
+
+    .vault-display {
+      font-size: 1.5rem;
+      letter-spacing: 8px;
+      font-weight: 800;
+      color: #fbbf24;
+      background: #0f172a;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 12px;
+      padding: 10px 14px;
+      max-width: 220px;
+      margin: 0 auto 12px;
+    }
+
+    .status-msg {
+      min-height: 24px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #38bdf8;
+      margin-top: 8px;
+    }
+
+    .gift-stage {
+      display: none;
+      padding: 18px 10px;
+    }
+
+    .gift-stage.show {
+      display: block;
+    }
+
+    .gift-drop {
+      font-size: 4.5rem;
+      display: inline-block;
+      margin-bottom: 10px;
+      animation: giftFallBounce 0.85s cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
+      filter: drop-shadow(0 12px 20px rgba(251, 191, 36, 0.25));
+    }
+
+    @keyframes giftFallBounce {
+      0% {
+        transform: translateY(-220px) scale(0.75) rotate(-10deg);
+        opacity: 0;
+      }
+      65% {
+        transform: translateY(10px) scale(1.06) rotate(4deg);
+        opacity: 1;
+      }
+      82% {
+        transform: translateY(-8px) scale(0.98) rotate(-2deg);
+      }
+      100% {
+        transform: translateY(0) scale(1) rotate(0deg);
+        opacity: 1;
+      }
+    }
+
+    .gift-caption {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fde68a;
+      margin-bottom: 16px;
+    }
+
+    .ribbon-track {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      height: 56px;
+      margin: 0 auto;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.95));
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      touch-action: none;
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.5);
+    }
+
+    .ribbon-fill {
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 0%;
+      background: linear-gradient(90deg, rgba(251, 191, 36, 0.25), rgba(245, 158, 11, 0.55));
+      pointer-events: none;
+    }
+
+    .ribbon-hint-text {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #fef08a;
+      pointer-events: none;
+      z-index: 1;
+      padding: 0 54px;
+    }
+
+    .ribbon-handle {
+      position: absolute;
+      right: 4px;
+      top: 4px;
+      width: 48px;
+      height: 48px;
+      border-radius: 999px;
+      background: linear-gradient(145deg, #fbbf24, #f59e0b);
+      color: #0f172a;
+      font-size: 1.2rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+      z-index: 2;
+      box-shadow: 0 4px 14px rgba(251, 191, 36, 0.45);
+      transition: transform 0.08s linear;
+    }
+
+    .ribbon-handle:active {
+      cursor: grabbing;
+    }
+
+    .greeting-card {
+      display: none;
+      background: linear-gradient(150deg, rgba(16, 185, 129, 0.16), rgba(251, 191, 36, 0.08), rgba(56, 189, 248, 0.12));
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      border-radius: 20px;
+      padding: 22px 18px;
+      line-height: 1.95;
+      color: #ecfdf5;
+      font-size: 1rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .greeting-card.show {
+      display: block;
+      animation: fadePop 0.45s ease;
+    }
+
+    @keyframes fadePop {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .greeting-card h2 {
+      color: #6ee7b7;
+      font-size: 1.32rem;
+      margin-bottom: 12px;
+    }
+
+    .actions-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.12);
+      color: #f8fafc;
+      transition: background 0.2s ease, transform 0.12s ease;
+    }
+
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-1px);
+    }
+
+    .btn.gold {
+      background: #fbbf24;
+      color: #0f172a;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <section class="opening-note" aria-label="رسالة البداية">
+      <strong>رسالتي لك أول ما تنورين الموقعي</strong>
+      <p id="yourMessage">اول ما يخلص العد التنازلي راح يفتح (っ’ヮ’c)</p>
+    </section>
+
+    <div class="badge">8 ديسمبر 2026</div>
+    <h1 id="headline">العد التنازلي وتحدي الألغاز الثلاثة</h1>
+    <p class="subtitle" id="subtext">أنهِ الألغاز الثلاثة بالترتيب لتنزل الهدية وتفتح بطاقة التهنئة.</p>
+
+    <section class="timer" aria-label="العد التنازلي">
+      <div class="time-box">
+        <span class="num" id="days">00</span>
+        <span class="label">أيام</span>
+      </div>
+      <div class="time-box">
+        <span class="num" id="hours">00</span>
+        <span class="label">ساعات</span>
+      </div>
+      <div class="time-box">
+        <span class="num" id="minutes">00</span>
+        <span class="label">دقائق</span>
+      </div>
+      <div class="time-box">
+        <span class="num" id="seconds">00</span>
+        <span class="label">ثواني</span>
+      </div>
+    </section>
+
+    <section class="puzzles-box" aria-label="الألغاز الثلاثة والهدية وبطاقة التهنئة">
+      <div class="steps" id="stepsBar"></div>
+
+      <div id="puzzleArea">
+        <div class="puzzle-title" id="puzzleTitle"></div>
+        <p class="puzzle-hint" id="puzzleHint"></p>
+        <div id="puzzleBoard"></div>
+        <div class="status-msg" id="statusMsg"></div>
+      </div>
+
+      <div class="gift-stage" id="giftStage">
+        <div class="gift-drop" id="giftIcon">🎁</div>
+        <p class="gift-caption">نزلت الهدية! اسحب الشريط لفتحها</p>
+
+        <div class="ribbon-track" id="ribbonTrack">
+          <div class="ribbon-fill" id="ribbonFill"></div>
+          <span class="ribbon-hint-text">اسحب الشريط ←</span>
+          <div class="ribbon-handle" id="ribbonHandle">🎀</div>
+        </div>
+      </div>
+
+      <div class="greeting-card" id="greetingCard">
+        <h2>بطاقة التهنئة 💌</h2>
+        <p id="finalGreetingText">
+          كل عام وأنتِ بخير يا لينا (›ᴗ‹) وبداية سنة جديدة مليانة بالخير والراحة واللحظات الحلوة اللي تبقى في الذاكرة والله يطول بصداقتنا ولا الله يحرمني من وجهك ياإني افضلك من كل الناس واني مااكلم شخص غيرك لاني ادور شخص يفهمني ويسعدني وانا من النوع اللي يدور على شخص واحد يفهمه ويرتاح معه وانتي اللي احتليتي ذا الشخص والله يثبتكي على ذا الشخص ولا يغير منك شيء لو ادور في دنيا كلها ماالقها زييك والله العظيم إنك احسن شخص عرفته وكل كلمه قلتها بكل جديه ولا اطبل في شيء واتمنى انك تقريها وانتي مبسوطه من اللي قرأتيه يا لينا
+        </p>
+        <div class="actions-row">
+          <button class="btn gold" id="replayTuneBtn" type="button">إعادة نغمة عيد الميلاد 🎵</button>
+          <button class="btn" id="restartAllBtn" type="button">إعادة الألغاز من البداية</button>
+        </div>
+      </div>
+    </section>
+  </main>
+    <script>
     let audioCtx = null;
     function getAudioCtx() {
       if (!audioCtx) {
