@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -82,4 +81,518 @@
     }
 
     .time-box {
-      background: rgba(30, 41, 59, 0.
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 14px 6px;
+    }
+
+    .num {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #fbbf24;
+      display: block;
+    }
+
+    .label {
+      font-size: 0.8rem;
+      color: #94a3b8;
+      margin-top: 4px;
+      display: block;
+    }
+
+    .games-box {
+      background: rgba(2, 6, 23, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 18px 14px;
+    }
+        .games-nav {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .game-tab {
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(30, 41, 59, 0.75);
+      color: #e2e8f0;
+      border-radius: 10px;
+      padding: 8px 4px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .game-tab.active {
+      background: #fbbf24;
+      color: #0f172a;
+      border-color: #fbbf24;
+    }
+
+    .game-tab.done {
+      border-color: #34d399;
+      color: #6ee7b7;
+    }
+
+    .game-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .game-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+
+    .game-status {
+      font-size: 0.88rem;
+      color: #38bdf8;
+      font-weight: 700;
+    }
+
+    .game-hint {
+      font-size: 0.88rem;
+      color: #94a3b8;
+      margin-bottom: 14px;
+      line-height: 1.55;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .tile {
+      aspect-ratio: 1 / 1.05;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      background: linear-gradient(145deg, #1e293b, #0f172a);
+      color: #f8fafc;
+      font-size: 1.4rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+    }
+
+    .tile:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: #fbbf24;
+    }
+
+    .tile.solved {
+      background: linear-gradient(145deg, #065f46, #064e3b);
+      border-color: #34d399;
+      color: #a7f3d0;
+    }
+
+    .tile.wrong {
+      background: linear-gradient(145deg, #7f1d1d, #450a0a);
+      border-color: #f87171;
+      animation: shake 0.28s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: #fbbf24;
+      color: #0f172a;
+    }
+
+    .btn.secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: #e2e8f0;
+    }
+
+    .game-complete {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: #ecfdf5;
+      font-size: 0.94rem;
+      line-height: 1.65;
+    }
+
+    .game-complete.show {
+      display: block;
+    }
+
+    @media (max-width: 460px) {
+      .games-nav {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 6px;
+      }
+      .tile {
+        font-size: 1.15rem;
+      }
+      h1 {
+        font-size: 1.45rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <section class="opening-note" aria-label="رسالة البداية">
+      <strong>رسالتي لك أول ما تفتحين البطاقة</strong>
+      <p id="yourMessage">
+        اكتب هنا كلامك اللي تبيه يطلع أول شيء للينا أول ما تفتح البطاقة، وبعدها تكمل العد التنازلي والـ 10 ألعاب.
+      </p>
+    </section>
+
+    <div class="badge">8 ديسمبر 2026</div>
+    <h1 id="headline">العد التنازلي وتحدي 10 ألعاب</h1>
+    <p class="subtitle" id="subtext">تنقلي بين 10 ألعاب بتوزيع عشوائي وتحديات متنوعة.</p>
+
+    <section class="timer" aria-label="العد التنازلي">
+      <div class="time-box">
+        <span class="num" id="days">00</span>
+        <span class="label">أيام</span>
+      </div>
+      <div class="time-box">
+        <span class="num" id="hours">00</span>
+        <span class="label">ساعات</span>
+      </div>
+      <div class="time-box">
+        <span class="num" id="minutes">00</span>
+        <span class="label">دقائق</span>
+      </div>
+      <div class="time-box">
+        <span class="num" id="seconds">00</span>
+        <span class="label">ثواني</span>
+      </div>
+    </section>
+
+    <section class="games-box" aria-label="قائمة العشر ألعاب">
+      <div class="games-nav" id="gamesNav"></div>
+
+      <div class="game-header">
+        <span class="game-title" id="gameTitle">اللعبة 1</span>
+        <span class="game-status" id="gameStatus">جاري اللعب</span>
+      </div>
+      <p class="game-hint" id="gameHint"></p>
+
+      <div id="gameBoard"></div>
+
+      <div class="controls">
+        <button class="btn" id="shuffleGameBtn" type="button">توزيع عشوائي</button>
+        <button class="btn secondary" id="prevGameBtn" type="button">اللعبة السابقة</button>
+        <button class="btn" id="nextGameBtn" type="button">اللعبة التالية</button>
+      </div>
+
+      <div class="game-complete" id="gameComplete"></div>
+    </section>
+  </main>
+
+  <script>
+    const targetDate = new Date("2026-12-08T00:00:00+03:00").getTime();
+    const daysEl = document.getElementById("days");
+    const hoursEl = document.getElementById("hours");
+    const minutesEl = document.getElementById("minutes");
+    const secondsEl = document.getElementById("seconds");
+    const headlineEl = document.getElementById("headline");
+    const subtextEl = document.getElementById("subtext");
+
+    const pad = (n) => String(Math.max(0, n)).padStart(2, "0");
+
+    function updateCountdown() {
+      const diff = targetDate - Date.now();
+      if (diff <= 0) {
+        daysEl.textContent = "00";
+        hoursEl.textContent = "00";
+        minutesEl.textContent = "00";
+        secondsEl.textContent = "00";
+        headlineEl.textContent = "وصلنا إلى 8 ديسمبر";
+        subtextEl.textContent = "كل عام وأنتِ بخير.";
+        return;
+      }
+      daysEl.textContent = pad(Math.floor(diff / (1000 * 60 * 60 * 24)));
+      hoursEl.textContent = pad(Math.floor((diff / (1000 * 60 * 60)) % 24));
+      minutesEl.textContent = pad(Math.floor((diff / (1000 * 60)) % 60));
+      secondsEl.textContent = pad(Math.floor((diff / 1000) % 60));
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    const games = [
+      {
+        title: "اللعبة 1: مربعات عشوائية (1 إلى 6)",
+        hint: "اضغط الأرقام من 1 إلى 6 بالترتيب رغم توزيعها العشوائي.",
+        mode: "sequence",
+        items: [1, 2, 3, 4, 5, 6],
+        gridClass: "grid-3",
+        reward: "أنهيتِ اللعبة الأولى بنجاح!"
+      },
+      {
+        title: "اللعبة 2: مطابقة الأزواج العشوائية",
+        hint: "اختر كل بطاقتين متشابهتين لكشف جميع الأزواج.",
+        mode: "pairs",
+        items: ["★", "★", "◆", "◆", "▲", "▲", "●", "●"],
+        gridClass: "grid-4",
+        reward: "ممتاز! طابقتِ جميع الأزواج."
+      },
+      {
+        title: "اللعبة 3: تصاعدي عشوائي (2 إلى 12 زوجية)",
+        hint: "اضغط الأرقام الزوجية تصاعدياً من الأصغر إلى الأكبر.",
+        mode: "sequence",
+        items: [2, 4, 6, 8, 10, 12],
+        gridClass: "grid-3",
+        reward: "رائع! أكملتِ التحدي الثالث."
+      },
+      {
+        title: "اللعبة 4: ترتيب الحروف العشوائي",
+        hint: "اضغط الحروف بالترتيب: أ ← ب ← ت ← ث ← ج ← ح.",
+        mode: "sequence",
+        items: ["أ", "ب", "ت", "ث", "ج", "ح"],
+        gridClass: "grid-3",
+        reward: "أحسنتِ! رتبتِ الحروف بدقة."
+      },
+      {
+        title: "اللعبة 5: أزواج الرموز الفلكية",
+        hint: "طابقي كل رمز مع شبيهه في لوحة موزعة عشوائياً.",
+        mode: "pairs",
+        items: ["☀", "☀", "☾", "☾", "✦", "✦", "✿", "✿"],
+        gridClass: "grid-4",
+        reward: "إبداع! اكتملت اللعبة الخامسة."
+      },
+      {
+        title: "اللعبة 6: عد تنازلي في المربعات (6 إلى 1)",
+        hint: "اضغط الأرقام من 6 نزولاً إلى 1 رغم تغير أماكنها.",
+        mode: "sequence",
+        items: [6, 5, 4, 3, 2, 1],
+        gridClass: "grid-3",
+        reward: "مذهل! أتممتِ العد العكسي."
+      },
+      {
+        title: "اللعبة 7: أزواج الأشكال الهندسية",
+        hint: "اعثري على كل شكلين متطابقين لإنهاء اللوحة.",
+        mode: "pairs",
+        items: ["■", "■", "□", "□", "◇", "◇", "◈", "◈"],
+        gridClass: "grid-4",
+        reward: "برافو! أنهيتِ اللعبة السابعة."
+      },
+      {
+        title: "اللعبة 8: مضاعفات 5 عشوائياً",
+        hint: "اضغط الأرقام بالترتيب: 5، 10، 15، 20، 25، 30.",
+        mode: "sequence",
+        items: [5, 10, 15, 20, 25, 30],
+        gridClass: "grid-3",
+        reward: "ممتاز جداً! تخطيتِ اللعبة الثامنة."
+      },
+      {
+        title: "اللعبة 9: أزواج النجوم والقلوب",
+        hint: "طابقي كل بطاقتين متشابهتين في أقل محاولات.",
+        mode: "pairs",
+        items: ["✶", "✶", "❖", "❖", "✺", "✺", "✽", "✽"],
+        gridClass: "grid-4",
+        reward: "قربنا من النهاية! اللعبة التاسعة مكتملة."
+      },
+      {
+        title: "اللعبة 10: التحدي الأخير (1 إلى 9)",
+        hint: "ابحث عن الأرقام من 1 إلى 9 بالترتيب في لوحة 3×3 عشوائية.",
+        mode: "sequence",
+        items: [1, 2, 3, 4, 5, 6, 7, 8, 9],
+        gridClass: "grid-3",
+        reward: "أنهيتِ جميع الألعاب العشر! كل عام وأنتِ بخير في 8 ديسمبر."
+      }
+    ];
+
+    let currentGameIndex = 0;
+    const completedGames = new Set();
+
+    const gamesNavEl = document.getElementById("gamesNav");
+    const gameTitleEl = document.getElementById("gameTitle");
+    const gameStatusEl = document.getElementById("gameStatus");
+    const gameHintEl = document.getElementById("gameHint");
+    const gameBoardEl = document.getElementById("gameBoard");
+    const gameCompleteEl = document.getElementById("gameComplete");
+    const shuffleGameBtn = document.getElementById("shuffleGameBtn");
+    const prevGameBtn = document.getElementById("prevGameBtn");
+    const nextGameBtn = document.getElementById("nextGameBtn");
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function renderNav() {
+      gamesNavEl.innerHTML = "";
+      games.forEach((_, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "game-tab";
+        if (idx === currentGameIndex) btn.classList.add("active");
+        if (completedGames.has(idx)) btn.classList.add("done");
+        btn.textContent = `لعبة ${idx + 1}`;
+        btn.addEventListener("click", () => {
+          currentGameIndex = idx;
+          loadGame();
+        });
+        gamesNavEl.appendChild(btn);
+      });
+    }
+
+    function loadGame() {
+      renderNav();
+      const game = games[currentGameIndex];
+      gameTitleEl.textContent = game.title;
+      gameHintEl.textContent = game.hint;
+      gameCompleteEl.classList.remove("show");
+      gameCompleteEl.textContent = "";
+      gameBoardEl.innerHTML = "";
+
+      const grid = document.createElement("div");
+      grid.className = game.gridClass;
+      const shuffled = shuffleArray(game.items);
+
+      if (game.mode === "sequence") {
+        let step = 0;
+        gameStatusEl.textContent = `المطلوب: ${game.items[0]}`;
+
+        shuffled.forEach((val) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "tile";
+          btn.textContent = val;
+
+          btn.addEventListener("click", () => {
+            if (btn.classList.contains("solved") || step >= game.items.length) return;
+            if (val === game.items[step]) {
+              btn.classList.add("solved");
+              step++;
+              if (step === game.items.length) {
+                gameStatusEl.textContent = "مكتملة";
+                completedGames.add(currentGameIndex);
+                renderNav();
+                gameCompleteEl.textContent = game.reward;
+                gameCompleteEl.classList.add("show");
+              } else {
+                gameStatusEl.textContent = `المطلوب: ${game.items[step]}`;
+              }
+            } else {
+              btn.classList.add("wrong");
+              gameStatusEl.textContent = "خطأ — أعد من البداية";
+              setTimeout(() => loadGame(), 320);
+            }
+          });
+
+          grid.appendChild(btn);
+        });
+      } else {
+        let firstCard = null;
+        let matchedCount = 0;
+        let lockBoard = false;
+        gameStatusEl.textContent = `الأزواج: 0 / ${game.items.length / 2}`;
+
+        shuffled.forEach((sym) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "tile";
+          btn.textContent = "؟";
+          btn.dataset.sym = sym;
+
+          btn.addEventListener("click", () => {
+            if (lockBoard || btn.classList.contains("solved") || btn === firstCard) return;
+            btn.textContent = sym;
+
+            if (!firstCard) {
+              firstCard = btn;
+              return;
+            }
+
+            if (firstCard.dataset.sym === btn.dataset.sym) {
+              firstCard.classList.add("solved");
+              btn.classList.add("solved");
+              firstCard = null;
+              matchedCount++;
+              gameStatusEl.textContent = `الأزواج: ${matchedCount} / ${game.items.length / 2}`;
+
+              if (matchedCount === game.items.length / 2) {
+                gameStatusEl.textContent = "مكتملة";
+                completedGames.add(currentGameIndex);
+                renderNav();
+                gameCompleteEl.textContent = game.reward;
+                gameCompleteEl.classList.add("show");
+              }
+            } else {
+              lockBoard = true;
+              const prevBtn = firstCard;
+              prevBtn.classList.add("wrong");
+              btn.classList.add("wrong");
+              setTimeout(() => {
+                prevBtn.textContent = "؟";
+                btn.textContent = "؟";
+                prevBtn.classList.remove("wrong");
+                btn.classList.remove("wrong");
+                firstCard = null;
+                lockBoard = false;
+              }, 450);
+            }
+          });
+
+          grid.appendChild(btn);
+        });
+      }
+
+      gameBoardEl.appendChild(grid);
+    }
+
+    shuffleGameBtn.addEventListener("click", () => loadGame());
+    prevGameBtn.addEventListener("click", () => {
+      currentGameIndex = (currentGameIndex - 1 + games.length) % games.length;
+      loadGame();
+    });
+    nextGameBtn.addEventListener("click", () => {
+      currentGameIndex = (currentGameIndex + 1) % games.length;
+      loadGame();
+    });
+
+    loadGame();
+  </script>
+  </body>
+</html>
