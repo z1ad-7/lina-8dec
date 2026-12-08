@@ -20,7 +20,6 @@
       overflow-x: hidden;
     }
 
-    /* البداية فقط تكون على شكل مربع في المنتصف */
     .intro-box {
       position: relative;
       width: 100%;
@@ -86,7 +85,6 @@
     .num { font-size: 1.4rem; font-weight: 800; color: #fbbf24; display: block; }
     .label { font-size: 0.78rem; color: #94a3b8; }
 
-    /* كل ما بعد البداية يكون صفحة كاملة بدون مربع محصور */
     .full-page {
       display: none;
       width: 100%;
@@ -200,7 +198,6 @@
   </style>
 </head>
 <body>
-  <!-- البداية فقط على شكل مربع في المنتصف -->
   <section class="intro-box" id="introBox">
     <button class="close-x-btn" id="closeIntroBtn" type="button" aria-label="إغلاق وبدء المراحل">✕</button>
     <div class="opening-note">
@@ -218,7 +215,6 @@
     </div>
   </section>
 
-  <!-- صفحة كاملة للمراحل الـ 11 والهدية -->
   <section class="full-page" id="stagePage">
     <div class="stage-inner">
       <div id="puzzleArea">
@@ -242,7 +238,6 @@
     </div>
   </section>
 
-  <!-- صفحة كاملة للتهنئة -->
   <section class="full-page" id="greetingPage">
     <div class="greeting-content">
       <h2>بطاقة التهنئة 💌</h2>
@@ -255,7 +250,6 @@
       </div>
     </div>
   </section>
-  "; b.textContent
     <script>
     let audioCtx = null;
     function getAudioCtx() {
@@ -302,7 +296,6 @@
       osc.start(now); osc.stop(now + 0.38);
     }
 
-    // صوت لسان الحماة حق الاحتفالات (Party Blowout / Kazoo)
     function playPartyBlower() {
       const ctx = getAudioCtx();
       if (!ctx) return;
@@ -719,4 +712,6 @@
         tiles.push(b); grid.appendChild(b);
       }
       puzzleBoard.appendChild(grid);
-      statusMsg.textContent = "النمط الأخير — ركّز جيد
+      statusMsg.textContent = "النمط الأخير — ركّز جيداً...";
+      seq.forEach((c, k) => {
+        timers.push(set
