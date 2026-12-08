@@ -168,7 +168,7 @@
           كل عام وأنتِ بخير يا لينا (›ᴗ‹) وبداية سنة جديدة مليانة بالخير والراحة واللحظات الحلوة اللي تبقى في الذاكرة والله يطول بصداقتنا ولا الله يحرمني من وجهك ياإني افضلك من كل الناس واني مااكلم شخص غيرك لاني ادور شخص يفهمني ويسعدني وانا من النوع اللي يدور على شخص واحد يفهمه ويرتاح معه وانتي اللي احتليتي ذا الشخص والله يثبتكي على ذا الشخص ولا يغير منك شيء لو ادور في دنيا كلها ماالقها زييك والله العظيم إنك احسن شخص عرفته وكل كلمه قلتها بكل جديه ولا اطبل في شيء واتمنى انك تقريها وانتي مبسوطه من اللي قرأتيه يا لينا
         </p>
         <div class="actions-row">
-          <button class="btn gold" id="replayTuneBtn" type="button">إعادة نغمة عيد الميلاد 🎵</button>
+          <button class="btn gold" id="replayTuneBtn" type="button">إعادة صفيرة الاحتفال والنغمة 🎺</button>
           <button class="btn" id="restartAllBtn" type="button">إعادة من البداية</button>
         </div>
       </div>
@@ -220,19 +220,56 @@
       osc.start(now); osc.stop(now + 0.38);
     }
 
-    function playPartyHornSound() {
+    // صوت صفيرة الفيل حقت الاحتفال (Elephant Party Horn)
+    function playElephantPartyHorn() {
       const ctx = getAudioCtx();
       if (!ctx) return;
       const now = ctx.currentTime;
+
       const osc = ctx.createOscillator();
+      const subOsc = ctx.createOscillator();
+      const vibrato = ctx.createOscillator();
+      const vibratoGain = ctx.createGain();
+      const filter = ctx.createBiquadFilter();
       const gain = ctx.createGain();
+
       osc.type = "sawtooth";
-      osc.frequency.setValueAtTime(330, now);
-      osc.frequency.exponentialRampToValueAtTime(520, now + 0.28);
-      gain.gain.setValueAtTime(0.18, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
-      osc.connect(gain); gain.connect(ctx.destination);
-      osc.start(now); osc.stop(now + 0.41);
+      osc.frequency.setValueAtTime(240, now);
+      osc.frequency.linearRampToValueAtTime(310, now + 0.14);
+      osc.frequency.exponentialRampToValueAtTime(640, now + 0.52);
+      osc.frequency.exponentialRampToValueAtTime(570, now + 0.68);
+
+      subOsc.type = "square";
+      subOsc.frequency.setValueAtTime(120, now);
+      subOsc.frequency.exponentialRampToValueAtTime(320, now + 0.52);
+
+      vibrato.type = "sine";
+      vibrato.frequency.setValueAtTime(22, now);
+      vibratoGain.gain.setValueAtTime(26, now);
+      vibrato.connect(vibratoGain);
+      vibratoGain.connect(osc.frequency);
+
+      filter.type = "bandpass";
+      filter.frequency.setValueAtTime(680, now);
+      filter.frequency.exponentialRampToValueAtTime(1450, now + 0.5);
+      filter.Q.setValueAtTime(2.4, now);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.24, now + 0.05);
+      gain.gain.setValueAtTime(0.22, now + 0.48);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.72);
+
+      osc.connect(filter);
+      subOsc.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+
+      vibrato.start(now);
+      osc.start(now);
+      subOsc.start(now);
+      vibrato.stop(now + 0.73);
+      osc.stop(now + 0.73);
+      subOsc.stop(now + 0.73);
     }
 
     function playXylophoneBirthday() {
@@ -262,20 +299,8 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    const PUZZLES = [
-      { title: "اللغز 1: نمط البداية", hint: "احفظ المربعات اللي تضيء وأعد الضغط عليها.", seq: [0, 4, 8] },
-      { title: "اللغز 2: النمط المتقاطع", hint: "ركّز في ترتيب الإضاءة ثم أعدها.", seq: [2, 4, 6, 4] },
-      { title: "اللغز 3: موجة المربعات", hint: "احفظ النمط وأعد الضغط عليه.", seq: [0, 1, 2, 5, 8] },
-      { title: "اللغز 4: قفزة المربعات", hint: "انتبه للمربعات المضيئة ثم كررها.", seq: [1, 7, 3, 5, 4] },
-      { title: "اللغز 5: الزوايا والوسط", hint: "احفظ النمط من 5 خطوات وأعده.", seq: [0, 8, 2, 6, 4] },
-      { title: "اللغز 6: مسار الحروف", hint: "شاهد النمط بدقة ثم اضغط بنفس الترتيب.", seq: [6, 3, 0, 4, 7, 8] },
-      { title: "اللغز 7: دوامة المربعات", hint: "ركّز في كل ومضة ثم أعد النمط.", seq: [0, 1, 4, 7, 8, 5] },
-      { title: "اللغز 8: الذاكرة السريعة", hint: "احفظ النمط المكون من 6 مربعات وأعده.", seq: [2, 5, 8, 7, 4, 1] },
-      { title: "اللغز 9: تحدي الأنماط", hint: "تابع الإضاءة خطوة بخطوة ثم كررها.", seq: [3, 4, 5, 2, 6, 8, 0] },
-      { title: "اللغز 10: قبل الأخير", hint: "نمط أطول شوي — ركّز وأعده كامل.", seq: [1, 2, 4, 5, 7, 6, 3] },
-      { title: "اللغز 11 والأخير: مفتاح الهدية", hint: "أنهِ آخر نمط لتنزل الهدية!", seq: [0, 4, 2, 6, 8, 1, 7, 4] }
-    ];
-
+    const TOTAL_STAGES = 11;
+    let stages = [];
     let stage = 0;
     let timers = [];
 
@@ -296,13 +321,55 @@
     const ribbonFill = document.getElementById("ribbonFill");
 
     function clearTimers() { timers.forEach((t) => clearTimeout(t)); timers = []; }
+    function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+    function pickRandomSeq(len) {
+      const arr = [];
+      for (let i = 0; i < len; i++) {
+        let next = randInt(0, 8);
+        if (arr.length > 0 && next === arr[arr.length - 1]) next = (next + 1) % 9;
+        arr.push(next);
+      }
+      return arr;
+    }
+
+    function generateRandomStages() {
+      const list = [];
+      for (let s = 0; s < TOTAL_STAGES; s++) {
+        const modeRoll = randInt(0, 2);
+        if (modeRoll === 0) {
+          const steps = Math.min(8, 3 + Math.floor(s / 2) + randInt(0, 1));
+          list.push({
+            type: "pattern",
+            title: `لغز المربعات ${s + 1}: احفظ النمط`,
+            hint: "احفظ المربعات اللي تضيء وأعد الضغط عليها بنفس الترتيب.",
+            seq: pickRandomSeq(steps)
+          });
+        } else if (modeRoll === 1) {
+          list.push({
+            type: "order",
+            title: `لغز عشوائي ${s + 1}: ترتيب المربعات`,
+            hint: "اضغط على المربعات بالترتيب العشوائي الظاهر أمامك.",
+            nums: [1, 2, 3, 4, 5, 6, 7, 8, 9].sort(() => Math.random() - 0.5)
+          });
+        } else {
+          list.push({
+            type: "star",
+            title: `لغز عشوائي ${s + 1}: أين النجمة؟`,
+            hint: "احفظ مكان النجمة ✦ ثم اضغط عليها بعد ما تختفي!",
+            target: randInt(0, 8)
+          });
+        }
+      }
+      return list;
+    }
 
     closeIntroBtn.onclick = () => {
       getAudioCtx();
       playSuccessSound();
+      stages = generateRandomStages();
+      stage = 0;
       introCard.style.display = "none";
       stageScreen.classList.add("show");
-      stage = 0;
       renderStage();
     };
 
@@ -317,12 +384,17 @@
       giftStage.classList.remove("show");
       greetingPage.classList.remove("show");
 
-      if (stage < PUZZLES.length) {
+      if (stage < TOTAL_STAGES) {
         stageScreen.classList.add("show");
         puzzleArea.style.display = "block";
-        stageBadge.textContent = `المرحلة ${stage + 1} من ${PUZZLES.length}`;
-        startPattern(PUZZLES[stage]);
-      } else if (stage === PUZZLES.length) {
+        stageBadge.textContent = `المرحلة ${stage + 1} من ${TOTAL_STAGES}`;
+        const current = stages[stage];
+        puzzleTitle.textContent = current.title;
+        puzzleHint.textContent = current.hint;
+        if (current.type === "pattern") runPatternGrid(current.seq);
+        else if (current.type === "order") runOrderGrid(current.nums);
+        else runStarGrid(current.target);
+      } else if (stage === TOTAL_STAGES) {
         stageScreen.classList.add("show");
         giftStage.classList.add("show");
         ribbonHandle.style.transform = "translateX(0px)";
@@ -332,26 +404,35 @@
         stageScreen.classList.remove("show");
         document.body.classList.add("full-greeting");
         greetingPage.classList.add("show");
-        playPartyHornSound();
-        setTimeout(() => playXylophoneBirthday(), 360);
+        playElephantPartyHorn();
+        setTimeout(() => playXylophoneBirthday(), 720);
       }
     }
 
-    function startPattern(p) {
-      puzzleTitle.textContent = p.title;
-      puzzleHint.textContent = p.hint;
-      const seq = p.seq;
-      let idx = 0;
-      let locked = true;
+    function onPuzzleSuccess(tiles) {
+      tiles.forEach((t) => t.classList.add("solved"));
+      playSuccessSound();
+      statusMsg.textContent = "ممتاز! ننتقل للمرحلة التالية...";
+      timers.push(setTimeout(() => { stage++; renderStage(); }, 480));
+    }
+
+    function onPuzzleError(tile) {
+      tile.classList.add("wrong");
+      playWrongSound();
+      statusMsg.textContent = "غلطة بسيطة! اضغط إعادة لتجربة نفس المرحلة";
+      statusMsg.classList.add("err");
+      retryBtn.classList.add("show");
+    }
+
+    function runPatternGrid(seq) {
+      let idx = 0, locked = true;
       const tiles = [];
       const grid = document.createElement("div");
       grid.className = "grid-3";
 
       for (let i = 0; i < 9; i++) {
         const b = document.createElement("button");
-        b.type = "button";
-        b.className = "tile";
-        b.textContent = "✦";
+        b.type = "button"; b.className = "tile"; b.textContent = "✦";
         b.onclick = () => {
           getAudioCtx();
           if (locked) return;
@@ -361,33 +442,71 @@
             timers.push(setTimeout(() => b.classList.remove("flash"), 170));
             idx++;
             statusMsg.textContent = `أحسنت (${idx} من ${seq.length})`;
-            if (idx === seq.length) {
-              locked = true;
-              tiles.forEach((t) => t.classList.add("solved"));
-              playSuccessSound();
-              statusMsg.textContent = "ممتاز! ننتقل للمرحلة التالية...";
-              timers.push(setTimeout(() => { stage++; renderStage(); }, 480));
-            }
-          } else {
-            locked = true;
-            b.classList.add("wrong");
-            playWrongSound();
-            statusMsg.textContent = "غلطة بسيطة! اضغط إعادة لتجربة نفس المرحلة";
-            statusMsg.classList.add("err");
-            retryBtn.classList.add("show");
-          }
+            if (idx === seq.length) { locked = true; onPuzzleSuccess(tiles); }
+          } else { locked = true; onPuzzleError(b); }
         };
-        tiles.push(b);
-        grid.appendChild(b);
+        tiles.push(b); grid.appendChild(b);
       }
-
       puzzleBoard.appendChild(grid);
       statusMsg.textContent = "احفظ النمط الآن...";
       seq.forEach((cell, k) => {
-        timers.push(setTimeout(() => { tiles[cell].classList.add("flash"); playTapSound(440 + k * 35); }, k * 530 + 240));
-        timers.push(setTimeout(() => { tiles[cell].classList.remove("flash"); }, k * 530 + 540));
+        timers.push(setTimeout(() => { tiles[cell].classList.add("flash"); playTapSound(440 + k * 35); }, k * 520 + 220));
+        timers.push(setTimeout(() => { tiles[cell].classList.remove("flash"); }, k * 520 + 520));
       });
-      timers.push(setTimeout(() => { locked = false; statusMsg.textContent = "دورك — أعد النمط بالترتيب"; }, seq.length * 530 + 240));
+      timers.push(setTimeout(() => { locked = false; statusMsg.textContent = "دورك — أعد النمط بالترتيب"; }, seq.length * 520 + 220));
+    }
+
+    function runOrderGrid(nums) {
+      let nextNum = 1, locked = false;
+      const tiles = [];
+      const grid = document.createElement("div");
+      grid.className = "grid-3";
+      nums.forEach((n) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "tile"; b.textContent = String(n);
+        b.onclick = () => {
+          getAudioCtx();
+          if (locked) return;
+          if (n === nextNum) {
+            playTapSound(500 + nextNum * 35);
+            b.classList.add("flash");
+            nextNum++;
+            statusMsg.textContent = `الترتيب: ${nextNum - 1} من 9`;
+            if (nextNum > 9) { locked = true; onPuzzleSuccess(tiles); }
+          } else { locked = true; onPuzzleError(b); }
+        };
+        tiles.push(b); grid.appendChild(b);
+      });
+      puzzleBoard.appendChild(grid);
+      statusMsg.textContent = "ابدأ بالرقم 1 ثم 2 وهكذا...";
+    }
+
+    function runStarGrid(target) {
+      let locked = true;
+      const tiles = [];
+      const grid = document.createElement("div");
+      grid.className = "grid-3";
+      for (let i = 0; i < 9; i++) {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "tile";
+        b.textContent = i === target ? "✦" : "·";
+        if (i === target) b.classList.add("flash");
+        b.onclick = () => {
+          getAudioCtx();
+          if (locked) return;
+          if (i === target) { b.textContent = "✦"; locked = true; onPuzzleSuccess(tiles); }
+          else { locked = true; onPuzzleError(b); }
+        };
+        tiles.push(b); grid.appendChild(b);
+      }
+      puzzleBoard.appendChild(grid);
+      statusMsg.textContent = "احفظ مكان النجمة...";
+      timers.push(setTimeout(() => {
+        tiles[target].classList.remove("flash");
+        tiles.forEach((t) => { t.textContent = "▪"; });
+        locked = false;
+        statusMsg.textContent = "اضغط على المربع اللي كانت فيه النجمة";
+      }, 950));
     }
 
     retryBtn.onclick = () => { playTapSound(460); renderStage(); };
@@ -395,13 +514,13 @@
     let dragging = false, startX = 0;
     const maxPull = () => Math.max(40, (ribbonTrack.clientWidth || 320) - (ribbonHandle.clientWidth || 48) - 8);
     const onStart = (e) => {
-      if (stage !== PUZZLES.length) return;
+      if (stage !== TOTAL_STAGES) return;
       getAudioCtx(); dragging = true;
       startX = e.touches ? e.touches[0].clientX : e.clientX;
       playTapSound(640);
     };
     const onMove = (e) => {
-      if (!dragging || stage !== PUZZLES.length) return;
+      if (!dragging || stage !== TOTAL_STAGES) return;
       const x = e.touches ? e.touches[0].clientX : e.clientX;
       const dx = Math.min(0, Math.max(-maxPull(), x - startX));
       ribbonHandle.style.transform = `translateX(${dx}px)`;
@@ -411,14 +530,14 @@
         dragging = false;
         ribbonHandle.style.transform = `translateX(${-maxPull()}px)`;
         ribbonFill.style.width = "100%";
-        stage = PUZZLES.length + 1;
+        stage = TOTAL_STAGES + 1;
         renderStage();
       }
     };
     const onEnd = () => {
       if (!dragging) return;
       dragging = false;
-      if (stage === PUZZLES.length) {
+      if (stage === TOTAL_STAGES) {
         ribbonHandle.style.transform = "translateX(0px)";
         ribbonFill.style.width = "0%";
       }
@@ -432,8 +551,8 @@
     window.addEventListener("touchend", onEnd);
 
     document.getElementById("replayTuneBtn").onclick = () => {
-      playPartyHornSound();
-      setTimeout(() => playXylophoneBirthday(), 340);
+      playElephantPartyHorn();
+      setTimeout(() => playXylophoneBirthday(), 720);
     };
     document.getElementById("restartAllBtn").onclick = () => {
       playTapSound(480);
