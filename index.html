@@ -52,7 +52,6 @@
     .num { font-size: 1.45rem; font-weight: 800; color: #fbbf24; display: block; }
     .label { font-size: 0.78rem; color: #94a3b8; }
 
-    /* شاشة المراحل والهدية */
     .stage-screen { display: none; }
     .stage-screen.show { display: block; animation: popIn 0.35s ease; }
     @keyframes popIn { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
@@ -82,7 +81,6 @@
     }
     .retry-btn.show { display: inline-block; }
 
-    /* الهدية */
     .gift-stage { display: none; padding: 14px 6px; }
     .gift-stage.show { display: block; }
     .gift-drop { font-size: 4.6rem; display: inline-block; margin-bottom: 10px; animation: dropBounce 0.8s ease forwards; }
@@ -107,7 +105,6 @@
       cursor: grab; z-index: 2;
     }
 
-    /* صفحة التهنئة الكاملة */
     body.full-greeting { padding: 0; background: linear-gradient(180deg, #0b1726 0%, #060b14 100%); }
     body.full-greeting .card { max-width: 100%; min-height: 100vh; border-radius: 0; border: none; background: transparent; padding: 0; display: flex; box-shadow: none; }
     .greeting-page { display: none; width: 100%; min-height: 100vh; padding: 32px 20px; flex-direction: column; align-items: center; justify-content: center; }
@@ -126,7 +123,6 @@
 </head>
 <body>
   <main class="card">
-    <!-- بطاقة البداية مع زر إكس ✕ -->
     <div id="introCard">
       <button class="close-x-btn" id="closeIntroBtn" type="button" aria-label="إغلاق وبدء المراحل">✕</button>
       <section class="opening-note">
@@ -144,7 +140,6 @@
       </section>
     </div>
 
-    <!-- شاشة المراحل الـ 11 والهدية -->
     <div class="stage-screen" id="stageScreen">
       <div id="puzzleArea">
         <span class="stage-badge" id="stageBadge">المرحلة 1 من 11</span>
@@ -166,7 +161,6 @@
       </div>
     </div>
 
-    <!-- صفحة بطاقة التهنئة الكاملة -->
     <section class="greeting-page" id="greetingPage">
       <div class="greeting-box">
         <h2>بطاقة التهنئة 💌</h2>
@@ -180,8 +174,7 @@
       </div>
     </section>
   </main>
-
-  <script>
+    <script>
     let audioCtx = null;
     function getAudioCtx() {
       if (!audioCtx) {
@@ -394,4 +387,61 @@
         timers.push(setTimeout(() => { tiles[cell].classList.add("flash"); playTapSound(440 + k * 35); }, k * 530 + 240));
         timers.push(setTimeout(() => { tiles[cell].classList.remove("flash"); }, k * 530 + 540));
       });
-      timers.push(setTimeout(() => { locked = false; statusMsg.textContent = "دورك — أعد ال
+      timers.push(setTimeout(() => { locked = false; statusMsg.textContent = "دورك — أعد النمط بالترتيب"; }, seq.length * 530 + 240));
+    }
+
+    retryBtn.onclick = () => { playTapSound(460); renderStage(); };
+
+    let dragging = false, startX = 0;
+    const maxPull = () => Math.max(40, (ribbonTrack.clientWidth || 320) - (ribbonHandle.clientWidth || 48) - 8);
+    const onStart = (e) => {
+      if (stage !== PUZZLES.length) return;
+      getAudioCtx(); dragging = true;
+      startX = e.touches ? e.touches[0].clientX : e.clientX;
+      playTapSound(640);
+    };
+    const onMove = (e) => {
+      if (!dragging || stage !== PUZZLES.length) return;
+      const x = e.touches ? e.touches[0].clientX : e.clientX;
+      const dx = Math.min(0, Math.max(-maxPull(), x - startX));
+      ribbonHandle.style.transform = `translateX(${dx}px)`;
+      const pct = Math.min(100, Math.round((Math.abs(dx) / maxPull()) * 100));
+      ribbonFill.style.width = `${pct}%`;
+      if (Math.abs(dx) >= maxPull() * 0.84) {
+        dragging = false;
+        ribbonHandle.style.transform = `translateX(${-maxPull()}px)`;
+        ribbonFill.style.width = "100%";
+        stage = PUZZLES.length + 1;
+        renderStage();
+      }
+    };
+    const onEnd = () => {
+      if (!dragging) return;
+      dragging = false;
+      if (stage === PUZZLES.length) {
+        ribbonHandle.style.transform = "translateX(0px)";
+        ribbonFill.style.width = "0%";
+      }
+    };
+
+    ribbonHandle.addEventListener("mousedown", onStart);
+    ribbonHandle.addEventListener("touchstart", onStart, { passive: true });
+    window.addEventListener("mousemove", onMove);
+    window.addEventListener("touchmove", onMove, { passive: true });
+    window.addEventListener("mouseup", onEnd);
+    window.addEventListener("touchend", onEnd);
+
+    document.getElementById("replayTuneBtn").onclick = () => {
+      playPartyHornSound();
+      setTimeout(() => playXylophoneBirthday(), 340);
+    };
+    document.getElementById("restartAllBtn").onclick = () => {
+      playTapSound(480);
+      document.body.classList.remove("full-greeting");
+      greetingPage.classList.remove("show");
+      stageScreen.classList.remove("show");
+      introCard.style.display = "block";
+    };
+  </script>
+</body>
+</html>
