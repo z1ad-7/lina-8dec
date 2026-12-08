@@ -3,559 +3,214 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>8 ديسمبر — تحدي 11 لغز وبطاقة لينا</title>
+  <title>8 ديسمبر — لينا</title>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
     body {
       min-height: 100vh;
-      background:
-        radial-gradient(circle at 15% 15%, rgba(251, 191, 36, 0.14), transparent 35%),
-        radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.14), transparent 38%),
-        radial-gradient(circle at top, #1e293b 0%, #070b14 78%);
-      color: #f8fafc;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      text-align: center;
-      overflow-x: hidden;
+      background: radial-gradient(circle at 15% 15%, rgba(251, 191, 36, 0.15), transparent 38%),
+                  radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.14), transparent 40%),
+                  radial-gradient(circle at top, #1e293b 0%, #070b14 80%);
+      color: #f8fafc; display: flex; align-items: center; justify-content: center;
+      padding: 20px; text-align: center; overflow-x: hidden;
     }
-
     .card {
-      width: 100%;
-      max-width: 640px;
-      background: linear-gradient(180deg, rgba(15, 23, 42, 0.94), rgba(9, 13, 24, 0.96));
-      border: 1px solid rgba(251, 191, 36, 0.22);
-      border-radius: 26px;
-      padding: 26px 18px;
-      box-shadow: 0 25px 65px rgba(0, 0, 0, 0.65), 0 0 40px rgba(251, 191, 36, 0.06);
+      position: relative; width: 100%; max-width: 600px;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.95), rgba(9, 13, 24, 0.97));
+      border: 1px solid rgba(251, 191, 36, 0.25); border-radius: 26px; padding: 34px 20px 28px;
+      box-shadow: 0 25px 65px rgba(0, 0, 0, 0.65);
     }
-
+    .close-x-btn {
+      position: absolute; top: 14px; left: 14px;
+      width: 38px; height: 38px; border-radius: 50%;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      background: rgba(30, 41, 59, 0.9); color: #fbbf24;
+      font-size: 1.15rem; font-weight: 900; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+    .close-x-btn:hover { background: #fbbf24; color: #0f172a; transform: scale(1.08); }
     .opening-note {
       background: linear-gradient(145deg, rgba(251, 191, 36, 0.16), rgba(56, 189, 248, 0.08));
-      border: 1px solid rgba(251, 191, 36, 0.4);
-      border-radius: 18px;
-      padding: 16px 14px;
-      margin-bottom: 16px;
-      line-height: 1.8;
-      font-size: 1rem;
-      color: #fefce8;
+      border: 1px solid rgba(251, 191, 36, 0.4); border-radius: 18px; padding: 16px 14px;
+      margin: 12px 0 18px; line-height: 1.8; font-size: 1rem; color: #fefce8;
     }
-
-    .opening-note strong {
-      display: block;
-      color: #fbbf24;
-      font-size: 0.92rem;
-      margin-bottom: 4px;
-    }
-
+    .opening-note strong { display: block; color: #fbbf24; font-size: 0.92rem; margin-bottom: 4px; }
     .badge {
-      display: inline-block;
-      padding: 5px 15px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, rgba(251, 191, 36, 0.2), rgba(245, 158, 11, 0.12));
-      border: 1px solid rgba(251, 191, 36, 0.35);
-      color: #fbbf24;
-      font-size: 0.85rem;
-      font-weight: 800;
-      margin-bottom: 10px;
+      display: inline-block; padding: 5px 15px; border-radius: 999px;
+      background: rgba(251, 191, 36, 0.16); border: 1px solid rgba(251, 191, 36, 0.35);
+      color: #fbbf24; font-size: 0.85rem; font-weight: 800; margin-bottom: 10px;
     }
-
     h1 {
-      font-size: 1.65rem;
-      margin-bottom: 6px;
+      font-size: 1.65rem; margin-bottom: 6px;
       background: linear-gradient(90deg, #fffbeb, #fde68a, #f8fafc);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
+    .subtitle { color: #cbd5e1; font-size: 0.92rem; margin-bottom: 18px; }
+    .timer { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .time-box { background: rgba(30, 41, 59, 0.92); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 12px 6px; }
+    .num { font-size: 1.45rem; font-weight: 800; color: #fbbf24; display: block; }
+    .label { font-size: 0.78rem; color: #94a3b8; }
 
-    .subtitle {
-      color: #cbd5e1;
-      font-size: 0.92rem;
-      margin-bottom: 18px;
+    /* شاشة المراحل والهدية */
+    .stage-screen { display: none; }
+    .stage-screen.show { display: block; animation: popIn 0.35s ease; }
+    @keyframes popIn { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
+    .stage-badge {
+      display: inline-block; padding: 5px 14px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7dd3fc; font-size: 0.85rem; font-weight: 800; margin-bottom: 10px;
     }
-
-    .timer {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-bottom: 20px;
-    }
-
-    .time-box {
-      background: linear-gradient(160deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.95));
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 15px;
-      padding: 12px 6px;
-    }
-
-    .num {
-      font-size: 1.45rem;
-      font-weight: 800;
-      color: #fbbf24;
-      display: block;
-    }
-
-    .label {
-      font-size: 0.78rem;
-      color: #94a3b8;
-      margin-top: 3px;
-      display: block;
-    }
-
-    .puzzles-box {
-      background: rgba(2, 6, 23, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 22px;
-      padding: 18px 14px;
-    }
-
-    .progress-wrap {
-      margin-bottom: 16px;
-    }
-
-    .progress-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: #fde68a;
-      margin-bottom: 6px;
-    }
-
-    .progress-bar {
-      width: 100%;
-      height: 8px;
-      border-radius: 999px;
-      background: rgba(30, 41, 59, 0.9);
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #fbbf24, #34d399);
-      transition: width 0.25s ease;
-    }
-
-    .puzzle-title {
-      font-size: 1.15rem;
-      font-weight: 800;
-      margin-bottom: 8px;
-      color: #fef08a;
-    }
-
-    .puzzle-hint {
-      font-size: 0.9rem;
-      color: #cbd5e1;
-      margin-bottom: 14px;
-      line-height: 1.65;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      max-width: 300px;
-      margin: 0 auto 12px;
-    }
-
+    .puzzle-title { font-size: 1.2rem; font-weight: 800; margin-bottom: 6px; color: #fef08a; }
+    .puzzle-hint { font-size: 0.9rem; color: #cbd5e1; margin-bottom: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; max-width: 290px; margin: 0 auto 12px; }
     .tile {
-      aspect-ratio: 1 / 1;
-      border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: linear-gradient(145deg, #1e293b, #0f172a);
-      color: #f8fafc;
-      font-size: 1.35rem;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.28);
+      aspect-ratio: 1 / 1; border-radius: 16px; border: 1px solid rgba(255,255,255,0.16);
+      background: linear-gradient(145deg, #1e293b, #0f172a); color: #f8fafc;
+      font-size: 1.35rem; font-weight: 800; display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: transform 0.12s ease, background 0.15s ease;
     }
-
-    .tile:hover {
-      transform: translateY(-2px);
-      border-color: #fbbf24;
-    }
-
-    .tile.flash {
-      background: linear-gradient(145deg, #fbbf24, #f59e0b);
-      color: #0f172a;
-      border-color: #fef08a;
-      box-shadow: 0 0 20px rgba(251, 191, 36, 0.65);
-      transform: scale(1.04);
-    }
-
-    .tile.solved {
-      background: linear-gradient(145deg, #059669, #065f46);
-      border-color: #34d399;
-      color: #ecfdf5;
-    }
-
-    .tile.wrong {
-      background: linear-gradient(145deg, #dc2626, #7f1d1d);
-      border-color: #f87171;
-    }
-
-    .status-msg {
-      min-height: 24px;
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: #38bdf8;
-      margin-top: 8px;
-    }
-
-    .status-msg.error-text {
-      color: #f87171;
-    }
-
+    .tile.flash { background: linear-gradient(145deg, #fbbf24, #f59e0b); color: #0f172a; transform: scale(1.05); box-shadow: 0 0 18px rgba(251, 191, 36, 0.6); }
+    .tile.solved { background: linear-gradient(145deg, #059669, #065f46); border-color: #34d399; }
+    .tile.wrong { background: linear-gradient(145deg, #dc2626, #7f1d1d); border-color: #f87171; }
+    .status-msg { min-height: 24px; font-size: 0.92rem; font-weight: 700; color: #38bdf8; margin-top: 8px; }
+    .status-msg.err { color: #f87171; }
     .retry-btn {
-      display: none;
-      margin: 10px auto 0;
-      border: 1px solid rgba(248, 113, 113, 0.55);
-      border-radius: 12px;
-      padding: 9px 18px;
-      font-size: 0.9rem;
-      font-weight: 800;
-      cursor: pointer;
-      background: rgba(185, 28, 28, 0.25);
-      color: #fecaca;
-      transition: transform 0.12s ease, background 0.2s ease;
+      display: none; margin: 12px auto 0; border: 1px solid rgba(248, 113, 113, 0.65);
+      border-radius: 12px; padding: 10px 22px; font-size: 0.95rem; font-weight: 800;
+      cursor: pointer; background: rgba(185, 28, 28, 0.32); color: #fecaca;
     }
+    .retry-btn.show { display: inline-block; }
 
-    .retry-btn.show {
-      display: inline-block;
+    /* الهدية */
+    .gift-stage { display: none; padding: 14px 6px; }
+    .gift-stage.show { display: block; }
+    .gift-drop { font-size: 4.6rem; display: inline-block; margin-bottom: 10px; animation: dropBounce 0.8s ease forwards; }
+    @keyframes dropBounce {
+      0% { transform: translateY(-180px) scale(0.8); opacity: 0; }
+      70% { transform: translateY(8px) scale(1.06); opacity: 1; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
     }
-
-    .retry-btn:hover {
-      background: rgba(220, 38, 38, 0.45);
-      transform: translateY(-1px);
-    }
-
-    .gift-stage {
-      display: none;
-      padding: 18px 10px;
-    }
-
-    .gift-stage.show {
-      display: block;
-    }
-
-    .gift-drop {
-      font-size: 4.5rem;
-      display: inline-block;
-      margin-bottom: 10px;
-      animation: giftFallBounce 0.85s cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
-    }
-
-    @keyframes giftFallBounce {
-      0% { transform: translateY(-220px) scale(0.75) rotate(-10deg); opacity: 0; }
-      65% { transform: translateY(10px) scale(1.06) rotate(4deg); opacity: 1; }
-      82% { transform: translateY(-8px) scale(0.98) rotate(-2deg); }
-      100% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
-    }
-
-    .gift-caption {
-      font-size: 1rem;
-      font-weight: 700;
-      color: #fde68a;
-      margin-bottom: 16px;
-    }
-
+    .gift-caption { font-size: 1.02rem; font-weight: 700; color: #fde68a; margin-bottom: 16px; }
     .ribbon-track {
-      position: relative;
-      width: 100%;
-      max-width: 340px;
-      height: 56px;
-      margin: 0 auto;
-      border-radius: 999px;
-      background: linear-gradient(90deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.95));
-      border: 1px solid rgba(251, 191, 36, 0.45);
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      user-select: none;
-      touch-action: none;
+      position: relative; width: 100%; max-width: 330px; height: 56px; margin: 0 auto;
+      border-radius: 999px; background: #1e293b; border: 1px solid rgba(251, 191, 36, 0.45);
+      overflow: hidden; display: flex; align-items: center; justify-content: center;
+      user-select: none; touch-action: none;
     }
-
-    .ribbon-fill {
-      position: absolute;
-      right: 0;
-      top: 0;
-      bottom: 0;
-      width: 0%;
-      background: linear-gradient(90deg, rgba(251, 191, 36, 0.25), rgba(245, 158, 11, 0.55));
-      pointer-events: none;
-    }
-
-    .ribbon-hint-text {
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: #fef08a;
-      pointer-events: none;
-      z-index: 1;
-      padding: 0 54px;
-    }
-
+    .ribbon-fill { position: absolute; right: 0; top: 0; bottom: 0; width: 0%; background: rgba(251, 191, 36, 0.42); pointer-events: none; }
+    .ribbon-hint-text { font-size: 0.86rem; font-weight: 700; color: #fef08a; pointer-events: none; z-index: 1; }
     .ribbon-handle {
-      position: absolute;
-      right: 4px;
-      top: 4px;
-      width: 48px;
-      height: 48px;
-      border-radius: 999px;
-      background: linear-gradient(145deg, #fbbf24, #f59e0b);
-      color: #0f172a;
-      font-size: 1.2rem;
-      font-weight: 900;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: grab;
-      z-index: 2;
+      position: absolute; right: 4px; top: 4px; width: 48px; height: 48px; border-radius: 999px;
+      background: linear-gradient(145deg, #fbbf24, #f59e0b); color: #0f172a;
+      font-size: 1.2rem; font-weight: 900; display: flex; align-items: center; justify-content: center;
+      cursor: grab; z-index: 2;
     }
 
-    /* صفحة بطاقة التهنئة الكاملة */
-    body.full-greeting-mode {
-      padding: 0;
-      align-items: stretch;
-      justify-content: stretch;
-      background:
-        radial-gradient(circle at 20% 15%, rgba(16, 185, 129, 0.22), transparent 42%),
-        radial-gradient(circle at 80% 25%, rgba(251, 191, 36, 0.2), transparent 45%),
-        radial-gradient(circle at bottom, rgba(56, 189, 248, 0.16), transparent 45%),
-        linear-gradient(180deg, #0b1726 0%, #060b14 100%);
+    /* صفحة التهنئة الكاملة */
+    body.full-greeting { padding: 0; background: linear-gradient(180deg, #0b1726 0%, #060b14 100%); }
+    body.full-greeting .card { max-width: 100%; min-height: 100vh; border-radius: 0; border: none; background: transparent; padding: 0; display: flex; box-shadow: none; }
+    .greeting-page { display: none; width: 100%; min-height: 100vh; padding: 32px 20px; flex-direction: column; align-items: center; justify-content: center; }
+    .greeting-page.show { display: flex; animation: popIn 0.5s ease; }
+    .greeting-box {
+      width: 100%; max-width: 720px;
+      background: linear-gradient(155deg, rgba(16, 185, 129, 0.16), rgba(251, 191, 36, 0.08), rgba(15, 23, 42, 0.9));
+      border: 1px solid rgba(52, 211, 153, 0.45); border-radius: 26px; padding: 28px 20px;
+      line-height: 2; color: #ecfdf5; font-size: 1.06rem;
     }
-
-    body.full-greeting-mode .card {
-      max-width: 100%;
-      min-height: 100vh;
-      border-radius: 0;
-      border: none;
-      background: transparent;
-      box-shadow: none;
-      padding: 0;
-      display: flex;
-    }
-
-    .greeting-full-page {
-      display: none;
-      width: 100%;
-      min-height: 100vh;
-      padding: 36px 22px;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .greeting-full-page.show {
-      display: flex;
-      animation: fadePop 0.55s ease;
-    }
-
-    .greeting-inner {
-      width: 100%;
-      max-width: 720px;
-      background: linear-gradient(155deg, rgba(16, 185, 129, 0.15), rgba(251, 191, 36, 0.08), rgba(15, 23, 42, 0.85));
-      border: 1px solid rgba(52, 211, 153, 0.45);
-      border-radius: 28px;
-      padding: 32px 24px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 45px rgba(52, 211, 153, 0.12);
-      line-height: 2.05;
-      color: #ecfdf5;
-      font-size: 1.08rem;
-    }
-
-    @keyframes fadePop {
-      from { opacity: 0; transform: translateY(14px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    .greeting-inner .date-tag {
-      display: inline-block;
-      padding: 5px 14px;
-      border-radius: 999px;
-      background: rgba(52, 211, 153, 0.16);
-      border: 1px solid rgba(52, 211, 153, 0.4);
-      color: #6ee7b7;
-      font-size: 0.85rem;
-      font-weight: 800;
-      margin-bottom: 12px;
-    }
-
-    .greeting-inner h2 {
-      color: #fef08a;
-      font-size: 1.65rem;
-      margin-bottom: 18px;
-    }
-
-    .actions-row {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-top: 24px;
-    }
-
-    .btn {
-      border: none;
-      border-radius: 12px;
-      padding: 11px 18px;
-      font-size: 0.92rem;
-      font-weight: 700;
-      cursor: pointer;
-      background: rgba(255, 255, 255, 0.12);
-      color: #f8fafc;
-    }
-
-    .btn.gold {
-      background: #fbbf24;
-      color: #0f172a;
-    }
+    .greeting-box h2 { color: #fef08a; font-size: 1.55rem; margin-bottom: 14px; }
+    .actions-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+    .btn { border: none; border-radius: 12px; padding: 10px 16px; font-size: 0.9rem; font-weight: 700; cursor: pointer; background: rgba(255,255,255,0.14); color: #f8fafc; }
+    .btn.gold { background: #fbbf24; color: #0f172a; }
   </style>
 </head>
 <body>
-  <main class="card" id="mainCard">
-    <div id="challengeShell">
-      <section class="opening-note" aria-label="رسالة البداية">
+  <main class="card">
+    <!-- بطاقة البداية مع زر إكس ✕ -->
+    <div id="introCard">
+      <button class="close-x-btn" id="closeIntroBtn" type="button" aria-label="إغلاق وبدء المراحل">✕</button>
+      <section class="opening-note">
         <strong>رسالتي لك أول ما تنورين الموقعي</strong>
-        <p id="yourMessage">اول ما يخلص العد التنازلي راح يفتح (っ’ヮ’c)</p>
+        <p>اول ما يخلص العد التنازلي راح يفتح (っ’ヮ’c)</p>
       </section>
-
       <div class="badge">8 ديسمبر 2026</div>
-      <h1 id="headline">العد التنازلي وتحدي 11 لغز</h1>
-      <p class="subtitle" id="subtext">احفظ النمط في كل مربع وأعده بالترتيب لتنزل الهدية وتفتح صفحة التهنئة.</p>
-
-      <section class="timer" aria-label="العد التنازلي">
-        <div class="time-box">
-          <span class="num" id="days">00</span>
-          <span class="label">أيام</span>
-        </div>
-        <div class="time-box">
-          <span class="num" id="hours">00</span>
-          <span class="label">ساعات</span>
-        </div>
-        <div class="time-box">
-          <span class="num" id="minutes">00</span>
-          <span class="label">دقائق</span>
-        </div>
-        <div class="time-box">
-          <span class="num" id="seconds">00</span>
-          <span class="label">ثواني</span>
-        </div>
-      </section>
-
-      <section class="puzzles-box" aria-label="ألغاز المربعات والهدية">
-        <div class="progress-wrap" id="progressWrap">
-          <div class="progress-meta">
-            <span id="stageCounter">اللغز 1 من 11</span>
-            <span id="stagePercent">0%</span>
-          </div>
-          <div class="progress-bar">
-            <div class="progress-fill" id="progressFill"></div>
-          </div>
-        </div>
-
-        <div id="puzzleArea">
-          <div class="puzzle-title" id="puzzleTitle"></div>
-          <p class="puzzle-hint" id="puzzleHint"></p>
-          <div id="puzzleBoard"></div>
-          <div class="status-msg" id="statusMsg"></div>
-          <button class="retry-btn" id="retryBtn" type="button">إعادة ↻</button>
-        </div>
-
-        <div class="gift-stage" id="giftStage">
-          <div class="gift-drop" id="giftIcon">🎁</div>
-          <p class="gift-caption">نزلت الهدية بعد 11 لغز! اسحب الشريط لفتح صفحة التهنئة</p>
-
-          <div class="ribbon-track" id="ribbonTrack">
-            <div class="ribbon-fill" id="ribbonFill"></div>
-            <span class="ribbon-hint-text">اسحب الشريط ←</span>
-            <div class="ribbon-handle" id="ribbonHandle">🎀</div>
-          </div>
-        </div>
+      <h1 id="headline">وصلنا إلى 8 ديسمبر</h1>
+      <p class="subtitle" id="subtext">كل عام وأنتِ بخير — اضغطي على علامة ( ✕ ) فوق عشان نبدأ.</p>
+      <section class="timer">
+        <div class="time-box"><span class="num" id="days">00</span><span class="label">أيام</span></div>
+        <div class="time-box"><span class="num" id="hours">00</span><span class="label">ساعات</span></div>
+        <div class="time-box"><span class="num" id="minutes">00</span><span class="label">دقائق</span></div>
+        <div class="time-box"><span class="num" id="seconds">00</span><span class="label">ثواني</span></div>
       </section>
     </div>
 
-    <section class="greeting-full-page" id="greetingFullPage" aria-label="بطاقة التهنئة الكاملة">
-      <div class="greeting-inner">
-        <span class="date-tag">8 ديسمبر • لينا</span>
+    <!-- شاشة المراحل الـ 11 والهدية -->
+    <div class="stage-screen" id="stageScreen">
+      <div id="puzzleArea">
+        <span class="stage-badge" id="stageBadge">المرحلة 1 من 11</span>
+        <div class="puzzle-title" id="puzzleTitle"></div>
+        <p class="puzzle-hint" id="puzzleHint"></p>
+        <div id="puzzleBoard"></div>
+        <div class="status-msg" id="statusMsg"></div>
+        <button class="retry-btn" id="retryBtn" type="button">إعادة ↻</button>
+      </div>
+
+      <div class="gift-stage" id="giftStage">
+        <div class="gift-drop">🎁</div>
+        <p class="gift-caption">نزلت الهدية بعد 11 مرحلة! اسحب الشريط لفتح بطاقة التهنئة</p>
+        <div class="ribbon-track" id="ribbonTrack">
+          <div class="ribbon-fill" id="ribbonFill"></div>
+          <span class="ribbon-hint-text">اسحب الشريط ←</span>
+          <div class="ribbon-handle" id="ribbonHandle">🎀</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- صفحة بطاقة التهنئة الكاملة -->
+    <section class="greeting-page" id="greetingPage">
+      <div class="greeting-box">
         <h2>بطاقة التهنئة 💌</h2>
-        <p id="finalGreetingText">
-          كل عام وأنتِ بخير يا لينا (›ᴗ‹) وبداية سنة جديدة مليانة بالخير والراحة واللحظات الحلوة اللي تبقى في الذاكرة والله
-            <script>
+        <p>
+          كل عام وأنتِ بخير يا لينا (›ᴗ‹) وبداية سنة جديدة مليانة بالخير والراحة واللحظات الحلوة اللي تبقى في الذاكرة والله يطول بصداقتنا ولا الله يحرمني من وجهك ياإني افضلك من كل الناس واني مااكلم شخص غيرك لاني ادور شخص يفهمني ويسعدني وانا من النوع اللي يدور على شخص واحد يفهمه ويرتاح معه وانتي اللي احتليتي ذا الشخص والله يثبتكي على ذا الشخص ولا يغير منك شيء لو ادور في دنيا كلها ماالقها زييك والله العظيم إنك احسن شخص عرفته وكل كلمه قلتها بكل جديه ولا اطبل في شيء واتمنى انك تقريها وانتي مبسوطه من اللي قرأتيه يا لينا
+        </p>
+        <div class="actions-row">
+          <button class="btn gold" id="replayTuneBtn" type="button">إعادة نغمة عيد الميلاد 🎵</button>
+          <button class="btn" id="restartAllBtn" type="button">إعادة من البداية</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
     let audioCtx = null;
     function getAudioCtx() {
       if (!audioCtx) {
         const Ctx = window.AudioContext || window.webkitAudioContext;
         if (Ctx) audioCtx = new Ctx();
       }
-      if (audioCtx && audioCtx.state === "suspended") {
-        audioCtx.resume().catch(() => {});
-      }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
       return audioCtx;
     }
 
-    function playTapSound(freq = 540, duration = 0.07, type = "sine") {
+    function playTone(freq, dur, type = "sine", vol = 0.15, delay = 0) {
       const ctx = getAudioCtx();
       if (!ctx) return;
-      const now = ctx.currentTime;
+      const start = ctx.currentTime + delay;
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
       osc.type = type;
-      osc.frequency.setValueAtTime(freq, now);
-      gain.gain.setValueAtTime(0.14, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+      osc.frequency.setValueAtTime(freq, start);
+      gain.gain.setValueAtTime(vol, start);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + dur);
       osc.connect(gain);
       gain.connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + duration);
+      osc.start(start);
+      osc.stop(start + dur);
     }
 
-    function playSuccessSound() {
-      const ctx = getAudioCtx();
-      if (!ctx) return;
-      [523.25, 659.25, 783.99].forEach((f, idx) => {
-        const now = ctx.currentTime + idx * 0.08;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(f, now);
-        gain.gain.setValueAtTime(0.15, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.16);
-      });
-    }
-
-    function playWrongSound() {
-      const ctx = getAudioCtx();
-      if (!ctx) return;
-      const now = ctx.currentTime;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = "sawtooth";
-      osc.frequency.setValueAtTime(190, now);
-      osc.frequency.linearRampToValueAtTime(125, now + 0.22);
-      gain.gain.setValueAtTime(0.14, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + 0.24);
-    }
+    function playTapSound(f = 540) { playTone(f, 0.08, "sine", 0.15, 0); }
+    function playSuccessSound() { [523.25, 659.25, 783.99].forEach((f, i) => playTone(f, 0.16, "triangle", 0.16, i * 0.08)); }
+    function playWrongSound() { playTone(165, 0.24, "sawtooth", 0.15, 0); }
 
     function playGiftDropSound() {
       const ctx = getAudioCtx();
@@ -566,29 +221,10 @@
       osc.type = "sine";
       osc.frequency.setValueAtTime(340, now);
       osc.frequency.exponentialRampToValueAtTime(68, now + 0.36);
-      gain.gain.setValueAtTime(0.26, now);
+      gain.gain.setValueAtTime(0.25, now);
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + 0.38);
-
-      setTimeout(() => {
-        const c2 = getAudioCtx();
-        if (!c2) return;
-        const t2 = c2.currentTime;
-        const o2 = c2.createOscillator();
-        const g2 = c2.createGain();
-        o2.type = "triangle";
-        o2.frequency.setValueAtTime(150, t2);
-        o2.frequency.exponentialRampToValueAtTime(85, t2 + 0.14);
-        g2.gain.setValueAtTime(0.16, t2);
-        g2.gain.exponentialRampToValueAtTime(0.001, t2 + 0.15);
-        o2.connect(g2);
-        g2.connect(c2.destination);
-        o2.start(t2);
-        o2.stop(t2 + 0.15);
-      }, 360);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(now); osc.stop(now + 0.38);
     }
 
     function playPartyHornSound() {
@@ -596,36 +232,17 @@
       if (!ctx) return;
       const now = ctx.currentTime;
       const osc = ctx.createOscillator();
-      const lfo = ctx.createOscillator();
-      const lfoGain = ctx.createGain();
       const gain = ctx.createGain();
-
       osc.type = "sawtooth";
       osc.frequency.setValueAtTime(330, now);
       osc.frequency.exponentialRampToValueAtTime(520, now + 0.28);
-
-      lfo.type = "sine";
-      lfo.frequency.setValueAtTime(28, now);
-      lfoGain.gain.setValueAtTime(22, now);
-      lfo.connect(lfoGain);
-      lfoGain.connect(osc.frequency);
-
       gain.gain.setValueAtTime(0.18, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
-
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-
-      lfo.start(now);
-      osc.start(now);
-      lfo.stop(now + 0.43);
-      osc.stop(now + 0.43);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(now); osc.stop(now + 0.41);
     }
 
     function playXylophoneBirthday() {
-      const ctx = getAudioCtx();
-      if (!ctx) return;
-
       const notes = [
         [261.63, 0.00, 0.24], [261.63, 0.26, 0.24], [293.66, 0.54, 0.42], [261.63, 1.00, 0.42],
         [349.23, 1.48, 0.42], [329.63, 1.96, 0.72],
@@ -636,71 +253,24 @@
         [466.16, 8.78, 0.24], [466.16, 9.04, 0.24], [440.00, 9.32, 0.42], [349.23, 9.80, 0.42],
         [392.00, 10.28, 0.42], [349.23, 10.76, 0.85]
       ];
-
-      const baseTime = ctx.currentTime + 0.15;
-      notes.forEach(([freq, offset, dur]) => {
-        const start = baseTime + offset;
-        const osc = ctx.createOscillator();
-        const overtone = ctx.createOscillator();
-        const gain = ctx.createGain();
-
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(freq, start);
-
-        overtone.type = "triangle";
-        overtone.frequency.setValueAtTime(freq * 3, start);
-
-        const overGain = ctx.createGain();
-        overGain.gain.setValueAtTime(0.06, start);
-        overGain.gain.exponentialRampToValueAtTime(0.0008, start + 0.08);
-
-        gain.gain.setValueAtTime(0.001, start);
-        gain.gain.linearRampToValueAtTime(0.2, start + 0.012);
-        gain.gain.exponentialRampToValueAtTime(0.001, start + dur);
-
-        osc.connect(gain);
-        overtone.connect(overGain);
-        overGain.connect(gain);
-        gain.connect(ctx.destination);
-
-        osc.start(start);
-        overtone.start(start);
-        osc.stop(start + dur + 0.02);
-        overtone.stop(start + dur + 0.02);
-      });
+      notes.forEach(([f, off, d]) => playTone(f, d, "triangle", 0.19, 0.15 + off));
     }
 
     const targetDate = new Date("2026-12-08T00:00:00+03:00").getTime();
-    const daysEl = document.getElementById("days");
-    const hoursEl = document.getElementById("hours");
-    const minutesEl = document.getElementById("minutes");
-    const secondsEl = document.getElementById("seconds");
-    const headlineEl = document.getElementById("headline");
-    const subtextEl = document.getElementById("subtext");
     const pad = (n) => String(Math.max(0, n)).padStart(2, "0");
-
     function updateCountdown() {
       const diff = targetDate - Date.now();
-      if (diff <= 0) {
-        daysEl.textContent = "00";
-        hoursEl.textContent = "00";
-        minutesEl.textContent = "00";
-        secondsEl.textContent = "00";
-        headlineEl.textContent = "وصلنا إلى 8 ديسمبر";
-        subtextEl.textContent = "كل عام وأنتِ بخير.";
-        return;
-      }
-      daysEl.textContent = pad(Math.floor(diff / (1000 * 60 * 60 * 24)));
-      hoursEl.textContent = pad(Math.floor((diff / (1000 * 60 * 60)) % 24));
-      minutesEl.textContent = pad(Math.floor((diff / (1000 * 60)) % 60));
-      secondsEl.textContent = pad(Math.floor((diff / 1000) % 60));
+      const d = diff > 0 ? diff : 0;
+      document.getElementById("days").textContent = pad(Math.floor(d / 86400000));
+      document.getElementById("hours").textContent = pad(Math.floor((d / 3600000) % 24));
+      document.getElementById("minutes").textContent = pad(Math.floor((d / 60000) % 60));
+      document.getElementById("seconds").textContent = pad(Math.floor((d / 1000) % 60));
     }
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    // 11 لغز أنماط مربعات (3x3) بتسلسل متصاعد
-    const PATTERN_PUZZLES = [
-      { title: "اللغز 1: نمط البداية", hint: "احفظ المربعات اللي تضيء وأعد الضغط عليها بنفس الترتيب.", seq: [0, 4, 8] },
+    const PUZZLES = [
+      { title: "اللغز 1: نمط البداية", hint: "احفظ المربعات اللي تضيء وأعد الضغط عليها.", seq: [0, 4, 8] },
       { title: "اللغز 2: النمط المتقاطع", hint: "ركّز في ترتيب الإضاءة ثم أعدها.", seq: [2, 4, 6, 4] },
       { title: "اللغز 3: موجة المربعات", hint: "احفظ النمط وأعد الضغط عليه.", seq: [0, 1, 2, 5, 8] },
       { title: "اللغز 4: قفزة المربعات", hint: "انتبه للمربعات المضيئة ثم كررها.", seq: [1, 7, 3, 5, 4] },
@@ -713,86 +283,74 @@
       { title: "اللغز 11 والأخير: مفتاح الهدية", hint: "أنهِ آخر نمط لتنزل الهدية!", seq: [0, 4, 2, 6, 8, 1, 7, 4] }
     ];
 
-    const TOTAL_PUZZLES = PATTERN_PUZZLES.length;
     let stage = 0;
     let timers = [];
 
-    const challengeShellEl = document.getElementById("challengeShell");
-    const stageCounterEl = document.getElementById("stageCounter");
-    const stagePercentEl = document.getElementById("stagePercent");
-    const progressFillEl = document.getElementById("progressFill");
-    const puzzleAreaEl = document.getElementById("puzzleArea");
-    const puzzleTitleEl = document.getElementById("puzzleTitle");
-    const puzzleHintEl = document.getElementById("puzzleHint");
-    const puzzleBoardEl = document.getElementById("puzzleBoard");
-    const statusMsgEl = document.getElementById("statusMsg");
+    const introCard = document.getElementById("introCard");
+    const closeIntroBtn = document.getElementById("closeIntroBtn");
+    const stageScreen = document.getElementById("stageScreen");
+    const stageBadge = document.getElementById("stageBadge");
+    const puzzleArea = document.getElementById("puzzleArea");
+    const puzzleTitle = document.getElementById("puzzleTitle");
+    const puzzleHint = document.getElementById("puzzleHint");
+    const puzzleBoard = document.getElementById("puzzleBoard");
+    const statusMsg = document.getElementById("statusMsg");
     const retryBtn = document.getElementById("retryBtn");
-    const giftStageEl = document.getElementById("giftStage");
-    const greetingFullPageEl = document.getElementById("greetingFullPage");
-    const replayTuneBtn = document.getElementById("replayTuneBtn");
-    const restartAllBtn = document.getElementById("restartAllBtn");
-
+    const giftStage = document.getElementById("giftStage");
+    const greetingPage = document.getElementById("greetingPage");
     const ribbonTrack = document.getElementById("ribbonTrack");
     const ribbonHandle = document.getElementById("ribbonHandle");
     const ribbonFill = document.getElementById("ribbonFill");
 
-    function clearTimers() {
-      timers.forEach((t) => clearTimeout(t));
-      timers = [];
-    }
+    function clearTimers() { timers.forEach((t) => clearTimeout(t)); timers = []; }
 
-    function updateProgress() {
-      if (stage < TOTAL_PUZZLES) {
-        stageCounterEl.textContent = `اللغز ${stage + 1} من ${TOTAL_PUZZLES}`;
-        const pct = Math.round((stage / TOTAL_PUZZLES) * 100);
-        stagePercentEl.textContent = `${pct}%`;
-        progressFillEl.style.width = `${pct}%`;
-      } else {
-        stageCounterEl.textContent = "اكتملت الألغاز الـ 11";
-        stagePercentEl.textContent = "100%";
-        progressFillEl.style.width = "100%";
-      }
-    }
+    closeIntroBtn.onclick = () => {
+      getAudioCtx();
+      playSuccessSound();
+      introCard.style.display = "none";
+      stageScreen.classList.add("show");
+      stage = 0;
+      renderStage();
+    };
 
     function renderStage() {
       clearTimers();
-      updateProgress();
-      puzzleBoardEl.innerHTML = "";
-      statusMsgEl.textContent = "";
-      statusMsgEl.classList.remove("error-text");
+      puzzleBoard.innerHTML = "";
+      statusMsg.textContent = "";
+      statusMsg.classList.remove("err");
       retryBtn.classList.remove("show");
+      document.body.classList.remove("full-greeting");
+      puzzleArea.style.display = "none";
+      giftStage.classList.remove("show");
+      greetingPage.classList.remove("show");
 
-      document.body.classList.remove("full-greeting-mode");
-      challengeShellEl.style.display = "block";
-      puzzleAreaEl.style.display = "none";
-      giftStageEl.classList.remove("show");
-      greetingFullPageEl.classList.remove("show");
-
-      if (stage >= 0 && stage < TOTAL_PUZZLES) {
-        puzzleAreaEl.style.display = "block";
-        runPatternGridPuzzle(PATTERN_PUZZLES[stage]);
-      } else if (stage === TOTAL_PUZZLES) {
-        giftStageEl.classList.add("show");
-        resetRibbon();
+      if (stage < PUZZLES.length) {
+        stageScreen.classList.add("show");
+        puzzleArea.style.display = "block";
+        stageBadge.textContent = `المرحلة ${stage + 1} من ${PUZZLES.length}`;
+        startPattern(PUZZLES[stage]);
+      } else if (stage === PUZZLES.length) {
+        stageScreen.classList.add("show");
+        giftStage.classList.add("show");
+        ribbonHandle.style.transform = "translateX(0px)";
+        ribbonFill.style.width = "0%";
         playGiftDropSound();
       } else {
-        challengeShellEl.style.display = "none";
-        document.body.classList.add("full-greeting-mode");
-        greetingFullPageEl.classList.add("show");
+        stageScreen.classList.remove("show");
+        document.body.classList.add("full-greeting");
+        greetingPage.classList.add("show");
         playPartyHornSound();
-        setTimeout(() => playXylophoneBirthday(), 380);
+        setTimeout(() => playXylophoneBirthday(), 360);
       }
     }
 
-    function runPatternGridPuzzle(puzzleData) {
-      puzzleTitleEl.textContent = puzzleData.title;
-      puzzleHintEl.textContent = puzzleData.hint;
-
-      const seq = puzzleData.seq;
+    function startPattern(p) {
+      puzzleTitle.textContent = p.title;
+      puzzleHint.textContent = p.hint;
+      const seq = p.seq;
       let idx = 0;
       let locked = true;
       const tiles = [];
-
       const grid = document.createElement("div");
       grid.className = "grid-3";
 
@@ -801,131 +359,39 @@
         b.type = "button";
         b.className = "tile";
         b.textContent = "✦";
-
         b.onclick = () => {
           getAudioCtx();
           if (locked) return;
-
           if (i === seq[idx]) {
-            playTapSound(580 + idx * 45, 0.08, "triangle");
+            playTapSound(580 + idx * 45);
             b.classList.add("flash");
-            timers.push(setTimeout(() => b.classList.remove("flash"), 180));
+            timers.push(setTimeout(() => b.classList.remove("flash"), 170));
             idx++;
-            statusMsgEl.textContent = `أحسنتِ (${idx} من ${seq.length})`;
-
+            statusMsg.textContent = `أحسنت (${idx} من ${seq.length})`;
             if (idx === seq.length) {
               locked = true;
               tiles.forEach((t) => t.classList.add("solved"));
               playSuccessSound();
-              statusMsgEl.textContent = "ممتاز! ننتقل للي بعده...";
-              timers.push(setTimeout(() => {
-                stage++;
-                renderStage();
-              }, 500));
+              statusMsg.textContent = "ممتاز! ننتقل للمرحلة التالية...";
+              timers.push(setTimeout(() => { stage++; renderStage(); }, 480));
             }
           } else {
             locked = true;
             b.classList.add("wrong");
             playWrongSound();
-            statusMsgEl.textContent = "غلطة بسيطة! اضغط إعادة لتجربة نفس اللغز";
-            statusMsgEl.classList.add("error-text");
+            statusMsg.textContent = "غلطة بسيطة! اضغط إعادة لتجربة نفس المرحلة";
+            statusMsg.classList.add("err");
             retryBtn.classList.add("show");
           }
         };
-
         tiles.push(b);
         grid.appendChild(b);
       }
 
-      puzzleBoardEl.appendChild(grid);
-      statusMsgEl.textContent = "احفظ النمط الآن...";
-
+      puzzleBoard.appendChild(grid);
+      statusMsg.textContent = "احفظ النمط الآن...";
       seq.forEach((cell, k) => {
-        timers.push(setTimeout(() => {
-          tiles[cell].classList.add("flash");
-          playTapSound(430 + k * 40, 0.07, "sine");
-        }, k * 540 + 250));
-
-        timers.push(setTimeout(() => {
-          tiles[cell].classList.remove("flash");
-        }, k * 540 + 560));
+        timers.push(setTimeout(() => { tiles[cell].classList.add("flash"); playTapSound(440 + k * 35); }, k * 530 + 240));
+        timers.push(setTimeout(() => { tiles[cell].classList.remove("flash"); }, k * 530 + 540));
       });
-
-      timers.push(setTimeout(() => {
-        locked = false;
-        statusMsgEl.textContent = "دورك — أعد النمط بالترتيب";
-      }, seq.length * 540 + 250));
-    }
-
-    retryBtn.addEventListener("click", () => {
-      playTapSound(460, 0.08);
-      renderStage();
-    });
-
-    let dragging = false;
-    let startX = 0;
-
-    function resetRibbon() {
-      ribbonHandle.style.transform = "translateX(0px)";
-      ribbonFill.style.width = "0%";
-    }
-
-    function getMaxPull() {
-      const tw = ribbonTrack.clientWidth || 320;
-      const hw = ribbonHandle.clientWidth || 48;
-      return Math.max(40, tw - hw - 8);
-    }
-
-    function onDragStart(e) {
-      if (stage !== TOTAL_PUZZLES) return;
-      getAudioCtx();
-      dragging = true;
-      startX = e.touches ? e.touches[0].clientX : e.clientX;
-      playTapSound(640, 0.06);
-    }
-
-    function onDragMove(e) {
-      if (!dragging || stage !== TOTAL_PUZZLES) return;
-      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-      const dx = Math.min(0, Math.max(-getMaxPull(), clientX - startX));
-      ribbonHandle.style.transform = `translateX(${dx}px)`;
-      const progress = Math.min(100, Math.round((Math.abs(dx) / getMaxPull()) * 100));
-      ribbonFill.style.width = `${progress}%`;
-
-      if (Math.abs(dx) >= getMaxPull() * 0.84) {
-        dragging = false;
-        ribbonHandle.style.transform = `translateX(${-getMaxPull()}px)`;
-        ribbonFill.style.width = "100%";
-        stage = TOTAL_PUZZLES + 1;
-        renderStage();
-      }
-    }
-
-    function onDragEnd() {
-      if (!dragging) return;
-      dragging = false;
-      if (stage === TOTAL_PUZZLES) resetRibbon();
-    }
-
-    ribbonHandle.addEventListener("mousedown", onDragStart);
-    ribbonHandle.addEventListener("touchstart", onDragStart, { passive: true });
-    window.addEventListener("mousemove", onDragMove);
-    window.addEventListener("touchmove", onDragMove, { passive: true });
-    window.addEventListener("mouseup", onDragEnd);
-    window.addEventListener("touchend", onDragEnd);
-
-    replayTuneBtn.addEventListener("click", () => {
-      playPartyHornSound();
-      setTimeout(() => playXylophoneBirthday(), 350);
-    });
-
-    restartAllBtn.addEventListener("click", () => {
-      playTapSound(480, 0.08);
-      stage = 0;
-      renderStage();
-    });
-
-    renderStage();
-  </script>
-</body>
-      </html>
+      timers.push(setTimeout(() => { locked = false; statusMsg.textContent = "دورك — أعد ال
