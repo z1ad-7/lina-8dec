@@ -28,28 +28,29 @@
       background: linear-gradient(180deg, rgba(15, 23, 42, 0.96), rgba(9, 13, 24, 0.98));
       border: 1px solid rgba(251, 191, 36, 0.28);
       border-radius: 26px;
-      padding: 34px 20px 26px;
+      padding: 36px 20px 26px;
       box-shadow: 0 25px 65px rgba(0, 0, 0, 0.65);
     }
     .close-x-btn {
       position: absolute;
       top: 14px;
       left: 14px;
-      width: 38px;
-      height: 38px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
-      border: 1px solid rgba(251, 191, 36, 0.45);
-      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      background: rgba(30, 41, 59, 0.95);
       color: #fbbf24;
-      font-size: 1.15rem;
+      font-size: 1.2rem;
       font-weight: 900;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.15s ease, background 0.2s ease;
+      z-index: 20;
+      touch-action: manipulation;
     }
-    .close-x-btn:hover { background: #fbbf24; color: #0f172a; transform: scale(1.08); }
+    .close-x-btn:active { background: #fbbf24; color: #0f172a; transform: scale(0.95); }
     .opening-note {
       background: linear-gradient(145deg, rgba(251, 191, 36, 0.16), rgba(56, 189, 248, 0.08));
       border: 1px solid rgba(251, 191, 36, 0.4);
@@ -251,467 +252,452 @@
     </div>
   </section>
     <script>
-    let audioCtx = null;
-    function getAudioCtx() {
-      if (!audioCtx) {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (Ctx) audioCtx = new Ctx();
-      }
-      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
-      return audioCtx;
-    }
-
-    function playTone(freq, dur, type = "sine", vol = 0.15, delay = 0) {
-      const ctx = getAudioCtx();
-      if (!ctx) return;
-      const start = ctx.currentTime + delay;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = type;
-      osc.frequency.setValueAtTime(freq, start);
-      gain.gain.setValueAtTime(vol, start);
-      gain.gain.exponentialRampToValueAtTime(0.001, start + dur);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(start);
-      osc.stop(start + dur);
-    }
-
-    function playTapSound(f = 540) { playTone(f, 0.08, "sine", 0.15, 0); }
-    function playSuccessSound() { [523.25, 659.25, 783.99].forEach((f, i) => playTone(f, 0.16, "triangle", 0.16, i * 0.08)); }
-    function playWrongSound() { playTone(165, 0.24, "sawtooth", 0.15, 0); }
-
-    function playGiftDropSound() {
-      const ctx = getAudioCtx();
-      if (!ctx) return;
-      const now = ctx.currentTime;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(340, now);
-      osc.frequency.exponentialRampToValueAtTime(68, now + 0.36);
-      gain.gain.setValueAtTime(0.25, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
-      osc.connect(gain); gain.connect(ctx.destination);
-      osc.start(now); osc.stop(now + 0.38);
-    }
-
-    function playPartyBlower() {
-      const ctx = getAudioCtx();
-      if (!ctx) return;
-      const now = ctx.currentTime;
-
-      const osc = ctx.createOscillator();
-      const flutter = ctx.createOscillator();
-      const flutterGain = ctx.createGain();
-      const filter = ctx.createBiquadFilter();
-      const gain = ctx.createGain();
-
-      osc.type = "sawtooth";
-      osc.frequency.setValueAtTime(420, now);
-      osc.frequency.exponentialRampToValueAtTime(1180, now + 0.34);
-      osc.frequency.exponentialRampToValueAtTime(920, now + 0.44);
-
-      flutter.type = "square";
-      flutter.frequency.setValueAtTime(48, now);
-      flutterGain.gain.setValueAtTime(85, now);
-      flutter.connect(flutterGain);
-      flutterGain.connect(osc.frequency);
-
-      filter.type = "bandpass";
-      filter.frequency.setValueAtTime(1250, now);
-      filter.frequency.exponentialRampToValueAtTime(2600, now + 0.34);
-      filter.Q.setValueAtTime(3.2, now);
-
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.linearRampToValueAtTime(0.24, now + 0.03);
-      gain.gain.setValueAtTime(0.22, now + 0.32);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.46);
-
-      osc.connect(filter);
-      filter.connect(gain);
-      gain.connect(ctx.destination);
-
-      flutter.start(now);
-      osc.start(now);
-      flutter.stop(now + 0.47);
-      osc.stop(now + 0.47);
-    }
-
-    function playXylophoneBirthday() {
-      const notes = [
-        [261.63, 0.00, 0.24], [261.63, 0.26, 0.24], [293.66, 0.54, 0.42], [261.63, 1.00, 0.42],
-        [349.23, 1.48, 0.42], [329.63, 1.96, 0.72],
-        [261.63, 2.76, 0.24], [261.63, 3.02, 0.24], [293.66, 3.30, 0.42], [261.63, 3.76, 0.42],
-        [392.00, 4.24, 0.42], [349.23, 4.72, 0.72],
-        [261.63, 5.52, 0.24], [261.63, 5.78, 0.24], [523.25, 6.06, 0.42], [440.00, 6.54, 0.42],
-        [349.23, 7.02, 0.42], [329.63, 7.50, 0.42], [293.66, 7.98, 0.72],
-        [466.16, 8.78, 0.24], [466.16, 9.04, 0.24], [440.00, 9.32, 0.42], [349.23, 9.80, 0.42],
-        [392.00, 10.28, 0.42], [349.23, 10.76, 0.85]
-      ];
-      notes.forEach(([f, off, d]) => playTone(f, d, "triangle", 0.19, 0.15 + off));
-    }
-
-    const targetDate = new Date("2026-12-08T00:00:00+03:00").getTime();
-    const pad = (n) => String(Math.max(0, n)).padStart(2, "0");
-    function updateCountdown() {
-      const diff = targetDate - Date.now();
-      const d = diff > 0 ? diff : 0;
-      document.getElementById("days").textContent = pad(Math.floor(d / 86400000));
-      document.getElementById("hours").textContent = pad(Math.floor((d / 3600000) % 24));
-      document.getElementById("minutes").textContent = pad(Math.floor((d / 60000) % 60));
-      document.getElementById("seconds").textContent = pad(Math.floor((d / 1000) % 60));
-    }
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
-
-    const TOTAL_STAGES = 11;
-    let stage = 0;
-    let timers = [];
-
-    const introBox = document.getElementById("introBox");
-    const closeIntroBtn = document.getElementById("closeIntroBtn");
-    const stagePage = document.getElementById("stagePage");
-    const stageBadge = document.getElementById("stageBadge");
-    const puzzleArea = document.getElementById("puzzleArea");
-    const puzzleTitle = document.getElementById("puzzleTitle");
-    const puzzleHint = document.getElementById("puzzleHint");
-    const puzzleBoard = document.getElementById("puzzleBoard");
-    const statusMsg = document.getElementById("statusMsg");
-    const retryBtn = document.getElementById("retryBtn");
-    const giftStage = document.getElementById("giftStage");
-    const greetingPage = document.getElementById("greetingPage");
-    const ribbonTrack = document.getElementById("ribbonTrack");
-    const ribbonHandle = document.getElementById("ribbonHandle");
-    const ribbonFill = document.getElementById("ribbonFill");
-
-    function clearTimers() { timers.forEach((t) => clearTimeout(t)); timers = []; }
-    function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
-    function shuffleArr(arr) { return [...arr].sort(() => Math.random() - 0.5); }
-
-    closeIntroBtn.onclick = () => {
-      getAudioCtx();
-      playSuccessSound();
-      stage = 0;
-      introBox.style.display = "none";
-      stagePage.classList.add("show");
-      renderStage();
-    };
-
-    function renderStage() {
-      clearTimers();
-      puzzleBoard.innerHTML = "";
-      statusMsg.textContent = "";
-      statusMsg.classList.remove("err");
-      retryBtn.classList.remove("show");
-      puzzleArea.style.display = "none";
-      giftStage.classList.remove("show");
-      greetingPage.classList.remove("show");
-
-      if (stage < TOTAL_STAGES) {
-        stagePage.classList.add("show");
-        puzzleArea.style.display = "block";
-        stageBadge.textContent = `المرحلة ${stage + 1} من ${TOTAL_STAGES}`;
-        runUniqueStage(stage);
-      } else if (stage === TOTAL_STAGES) {
-        stagePage.classList.add("show");
-        giftStage.classList.add("show");
-        ribbonHandle.style.transform = "translateX(0px)";
-        ribbonFill.style.width = "0%";
-        playGiftDropSound();
-      } else {
-        stagePage.classList.remove("show");
-        greetingPage.classList.add("show");
-        playPartyBlower();
-        setTimeout(() => playXylophoneBirthday(), 500);
-      }
-    }
-
-    function onPuzzleSuccess(tiles) {
-      tiles.forEach((t) => t.classList.add("solved"));
-      playSuccessSound();
-      statusMsg.textContent = "ممتاز! ننتقل للمرحلة التالية...";
-      timers.push(setTimeout(() => { stage++; renderStage(); }, 480));
-    }
-
-    function onPuzzleError(tile) {
-      tile.classList.add("wrong");
-      playWrongSound();
-      statusMsg.textContent = "غلطة بسيطة! اضغط إعادة لتجربة نفس المرحلة";
-      statusMsg.classList.add("err");
-      retryBtn.classList.add("show");
-    }
-
-    function runUniqueStage(idx) {
-      const grid = document.createElement("div");
-      grid.className = "grid-3";
-      const tiles = [];
-
-      if (idx === 0) {
-        puzzleTitle.textContent = "المرحلة 1: نمط المربعات";
-        puzzleHint.textContent = "احفظ المربعات اللي تضيء وأعد الضغط عليها بنفس الترتيب.";
-        const seq = [0, 4, 8, 2];
-        let step = 0, locked = true;
-        for (let i = 0; i < 9; i++) {
-          const b = document.createElement("button"); b.type = "button"; b.className = "tile"; b.textContent = "✦";
-          b.onclick = () => {
-            getAudioCtx(); if (locked) return;
-            if (i === seq[step]) {
-              playTapSound(560 + step * 40); b.classList.add("flash");
-              timers.push(setTimeout(() => b.classList.remove("flash"), 160));
-              step++;
-              if (step === seq.length) { locked = true; onPuzzleSuccess(tiles); }
-            } else { locked = true; onPuzzleError(b); }
-          };
-          tiles.push(b); grid.appendChild(b);
-        }
-        puzzleBoard.appendChild(grid);
-        statusMsg.textContent = "احفظ النمط...";
-        seq.forEach((c, k) => {
-          timers.push(setTimeout(() => { tiles[c].classList.add("flash"); playTapSound(430 + k * 35); }, k * 500 + 200));
-          timers.push(setTimeout(() => { tiles[c].classList.remove("flash"); }, k * 500 + 480));
-        });
-        timers.push(setTimeout(() => { locked = false; statusMsg.textContent = "أعد النمط بالترتيب"; }, seq.length * 500 + 200));
-        return;
+    (function () {
+      let audioCtx = null;
+      function getAudioCtx() {
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) audioCtx = new Ctx();
+          }
+          if (audioCtx && audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+        } catch (_) {}
+        return audioCtx;
       }
 
-      if (idx === 1) {
-        puzzleTitle.textContent = "المرحلة 2: النمط العكسي";
-        puzzleHint.textContent = "شاهد النمط ثم اضغط عليه من الآخر للأول (بالعكس)!";
-        const showSeq = [1, 4, 7];
-        const seq = [...showSeq].reverse();
-        let step = 0, locked = true;
-        for (let i = 0; i < 9; i++) {
-          const b = document.createElement("button"); b.type = "button"; b.className = "tile"; b.textContent = "◈";
-          b.onclick = () => {
-            getAudioCtx(); if (locked) return;
-            if (i === seq[step]) {
-              playTapSound(600 + step * 50); b.classList.add("flash");
-              step++;
-              if (step === seq.length) { locked = true; onPuzzleSuccess(tiles); }
-            } else { locked = true; onPuzzleError(b); }
-          };
-          tiles.push(b); grid.appendChild(b);
-        }
-        puzzleBoard.appendChild(grid);
-        showSeq.forEach((c, k) => {
-          timers.push(setTimeout(() => { tiles[c].classList.add("flash"); playTapSound(450 + k * 40); }, k * 520 + 200));
-          timers.push(setTimeout(() => { tiles[c].classList.remove("flash"); }, k * 520 + 480));
-        });
-        timers.push(setTimeout(() => { locked = false; statusMsg.textContent = "اضغطها بالعكس الآن"; }, showSeq.length * 520 + 200));
-        return;
+      function playTone(freq, dur, type = "sine", vol = 0.15, delay = 0) {
+        try {
+          const ctx = getAudioCtx();
+          if (!ctx) return;
+          const start = ctx.currentTime + delay;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, start);
+          gain.gain.setValueAtTime(vol, start);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + dur);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + dur);
+        } catch (_) {}
       }
 
-      if (idx === 2) {
-        puzzleTitle.textContent = "المرحلة 3: تسلسل الأرقام";
-        puzzleHint.textContent = "اضغط على الأرقام بالترتيب من 1 إلى 9.";
-        const nums = shuffleArr([1, 2, 3, 4, 5, 6, 7, 8, 9]);
-        let next = 1, locked = false;
-        nums.forEach((n) => {
-          const b = document.createElement("button"); b.type = "button"; b.className = "tile"; b.textContent = String(n);
-          b.onclick = () => {
-            getAudioCtx(); if (locked) return;
-            if (n === next) {
-              playTapSound(480 + next * 35); b.classList.add("flash"); next++;
-              if (next > 9) { locked = true; onPuzzleSuccess(tiles); }
-            } else { locked = true; onPuzzleError(b); }
-          };
-          tiles.push(b); grid.appendChild(b);
-        });
-        puzzleBoard.appendChild(grid);
-        statusMsg.textContent = "ابدأ بـ 1 ثم 2...";
-        return;
+      function playTapSound(f = 540) { playTone(f, 0.08, "sine", 0.15, 0); }
+      function playSuccessSound() { [523.25, 659.25, 783.99].forEach((f, i) => playTone(f, 0.16, "triangle", 0.16, i * 0.08)); }
+      function playWrongSound() { playTone(165, 0.24, "sawtooth", 0.15, 0); }
+
+      function playGiftDropSound() {
+        try {
+          const ctx = getAudioCtx();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(340, now);
+          osc.frequency.exponentialRampToValueAtTime(68, now + 0.36);
+          gain.gain.setValueAtTime(0.25, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(now); osc.stop(now + 0.38);
+        } catch (_) {}
       }
 
-      if (idx === 3) {
-        puzzleTitle.textContent = "المرحلة 4: زوجي ثم فردي";
-        puzzleHint.textContent = "اضغط الأرقام الزوجية (2، 4، 6، 8) ثم الفردية (1، 3، 5، 7، 9).";
-        const order = [2, 4, 6, 8, 1, 3, 5, 7, 9];
-        const boardNums = shuffleArr(order);
-        let step = 0, locked = false;
-        boardNums.forEach((n) => {
-          const b = document.createElement("button"); b.type = "button"; b.className = "tile"; b.textContent = String(n);
-          b.onclick = () => {
-            getAudioCtx(); if (locked) return;
-            if (n === order[step]) {
-              playTapSound(520 + step * 30); b.classList.add("flash"); step++;
-              if (step === order.length) { locked = true; onPuzzleSuccess(tiles); }
-            } else { locked = true; onPuzzleError(b); }
-          };
-          tiles.push(b); grid.appendChild(b);
-        });
-        puzzleBoard.appendChild(grid);
-        return;
+      function playPartyBlower() {
+        try {
+          const ctx = getAudioCtx();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const flutter = ctx.createOscillator();
+          const flutterGain = ctx.createGain();
+          const filter = ctx.createBiquadFilter();
+          const gain = ctx.createGain();
+
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(420, now);
+          osc.frequency.exponentialRampToValueAtTime(1180, now + 0.34);
+          osc.frequency.exponentialRampToValueAtTime(920, now + 0.44);
+
+          flutter.type = "square";
+          flutter.frequency.setValueAtTime(48, now);
+          flutterGain.gain.setValueAtTime(85, now);
+          flutter.connect(flutterGain);
+          flutterGain.connect(osc.frequency);
+
+          filter.type = "bandpass";
+          filter.frequency.setValueAtTime(1250, now);
+          filter.frequency.exponentialRampToValueAtTime(2600, now + 0.34);
+          filter.Q.setValueAtTime(3.2, now);
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.24, now + 0.03);
+          gain.gain.setValueAtTime(0.22, now + 0.32);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.46);
+
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(ctx.destination);
+
+          flutter.start(now);
+          osc.start(now);
+          flutter.stop(now + 0.47);
+          osc.stop(now + 0.47);
+        } catch (_) {}
       }
 
-      if (idx === 4) {
-        puzzleTitle.textContent = "المرحلة 5: النجمة المخفية";
-        puzzleHint.textContent = "احفظ مكان النجمة ★ قبل ما تختفي ثم اضغط عليها.";
-        const target = randInt(0, 8);
-        let locked = true;
-        for (let i = 0; i < 9; i++) {
-          const b = document.createElement("button"); b.type = "button"; b.className = "tile";
-          b.textContent = i === target ? "★" : "·";
-          if (i === target) b.classList.add("flash");
-          b.onclick = () => {
-            getAudioCtx(); if (locked) return;
-            if (i === target) { b.textContent = "★"; locked = true; onPuzzleSuccess(tiles); }
-            else { locked = true; onPuzzleError(b); }
-          };
-          tiles.push(b); grid.appendChild(b);
-        }
-        puzzleBoard.appendChild(grid);
-        statusMsg.textContent = "ركّز في مكان ★...";
-        timers.push(setTimeout(() => {
-          tiles[target].classList.remove("flash");
-          tiles.forEach((t) => { t.textContent = "□"; });
-          locked = false;
-          statusMsg.textContent = "وين كانت النجمة؟";
-        }, 900));
-        return;
+      function playXylophoneBirthday() {
+        const notes = [
+          [261.63, 0.00, 0.24], [261.63, 0.26, 0.24], [293.66, 0.54, 0.42], [261.63, 1.00, 0.42],
+          [349.23, 1.48, 0.42], [329.63, 1.96, 0.72],
+          [261.63, 2.76, 0.24], [261.63, 3.02, 0.24], [293.66, 3.30, 0.42], [261.63, 3.76, 0.42],
+          [392.00, 4.24, 0.42], [349.23, 4.72, 0.72],
+          [261.63, 5.52, 0.24], [261.63, 5.78, 0.24], [523.25, 6.06, 0.42], [440.00, 6.54, 0.42],
+          [349.23, 7.02, 0.42], [329.63, 7.50, 0.42], [293.66, 7.98, 0.72],
+          [466.16, 8.78, 0.24], [466.16, 9.04, 0.24], [440.00, 9.32, 0.42], [349.23, 9.80, 0.42],
+          [392.00, 10.28, 0.42], [349.23, 10.76, 0.85]
+        ];
+        notes.forEach(([f, off, d]) => playTone(f, d, "triangle", 0.19, 0.15 + off));
       }
 
-      if (idx === 5) {
-        puzzleTitle.textContent = "المرحلة 6: مجموع 10";
-        puzzleHint.textContent = "اختر رقمين من الشبكة مجموعهم يساوي 10.";
-        const vals = shuffleArr([1, 2, 3, 4, 5, 6, 7, 8, 9]);
-        let first = null, locked = false;
-        vals.forEach((n, i) => {
-          const b = document.createElement("button"); b.type = "button"; b.className = "tile"; b.textContent = String(n);
-          b.onclick = () => {
-            getAudioCtx(); if (locked) return;
-            playTapSound(600);
-            if (first === null) {
-              first = { n, i, b }; b.classList.add("flash");
-              statusMsg.textContent = `اخترت ${n} — اختر الرقم المكمل للـ 10`;
-            } else {
-              if (first.i === i) return;
-              locked = true;
-              if (first.n + n === 10) { b.classList.add("flash"); onPuzzleSuccess([first.b, b]); }
-              else { onPuzzleError(b); }
-            }
-          };
-          tiles.push(b); grid.appendChild(b);
-        });
-        puzzleBoard.appendChild(grid);
-        return;
+      const targetDate = new Date("2026-12-08T00:00:00+03:00").getTime();
+      const pad = (n) => String(Math.max(0, n)).padStart(2, "0");
+      function updateCountdown() {
+        const diff = targetDate - Date.now();
+        const d = diff > 0 ? diff : 0;
+        const elD = document.getElementById("days");
+        const elH = document.getElementById("hours");
+        const elM = document.getElementById("minutes");
+        const elS = document.getElementById("seconds");
+        if (elD) elD.textContent = pad(Math.floor(d / 86400000));
+        if (elH) elH.textContent = pad(Math.floor((d / 3600000) % 24));
+        if (elM) elM.textContent = pad(Math.floor((d / 60000) % 60));
+        if (elS) elS.textContent = pad(Math.floor((d / 1000) % 60));
       }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
 
-      if (idx === 6) {
-        puzzleTitle.textContent = "المرحلة 7: التوأم";
-        puzzleHint.textContent = "اضغط على المربعين اللي فيهم رمز ♥ فقط.";
-        const symbols = shuffleArr(["♥", "♥", "♦", "♣", "♠", "☀", "☾", "☁", "❄"]);
-        let found = 0, locked = false;
-        symbols.forEach((sym) => {
-          const b = document.createElement("button"); b.type = "button"; b.className = "tile"; b.textContent = sym;
-          b.onclick = () => {
-            getAudioCtx(); if (locked || b.classList.contains("flash")) return;
-            if (sym === "♥") {
-              playTapSound(660); b.classList.add("flash"); found++;
-              if (found === 2) { locked = true; onPuzzleSuccess(tiles.filter((t) => t.textContent === "♥")); }
-            } else { locked = true; onPuzzleError(b); }
-          };
-          tiles.push(b); grid.appendChild(b);
-        });
-        puzzleBoard.appendChild(grid);
-        return;
-      }
+      const TOTAL_STAGES = 11;
+      let stage = 0;
+      let timers = [];
+      let started = false;
 
-      if (idx === 7) {
-        puzzleTitle.textContent = "المرحلة 8: سلسلة المربعات";
-        puzzleHint.textContent = "احفظ تسلسل المربعات الـ 5 وأعد الضغط عليه.";
-        const seq = [4, 0, 2, 8, 6];
-        let step = 0, locked = true;
-        for (let i = 0; i < 9; i++) {
-          const b = document.createElement("button"); b.type = "button"; b.className = "tile"; b.textContent = "❖";
-          b.onclick = () => {
-            getAudioCtx(); if (locked) return;
-            if (i === seq[step]) {
-              playTapSound(540 + step * 40); b.classList.add("flash");
-              timers.push(setTimeout(() => b.classList.remove("flash"), 150));
-              step++;
-              if (step === seq.length) { locked = true; onPuzzleSuccess(tiles); }
-            } else { locked = true; onPuzzleError(b); }
-          };
-          tiles.push(b); grid.appendChild(b);
-        }
-        puzzleBoard.appendChild(grid);
-        statusMsg.textContent = "احفظ الـ 5 خطوات...";
-        seq.forEach((c, k) => {
-          timers.push(setTimeout(() => { tiles[c].classList.add("flash"); playTapSound(420 + k * 35); }, k * 470 + 200));
-          timers.push(setTimeout(() => { tiles[c].classList.remove("flash"); }, k * 470 + 440));
-        });
-        timers.push(setTimeout(() => { locked = false; statusMsg.textContent = "أعد النمط الآن"; }, seq.length * 470 + 200));
-        return;
-      }
+      const introBox = document.getElementById("introBox");
+      const closeIntroBtn = document.getElementById("closeIntroBtn");
+      const stagePage = document.getElementById("stagePage");
+      const stageBadge = document.getElementById("stageBadge");
+      const puzzleArea = document.getElementById("puzzleArea");
+      const puzzleTitle = document.getElementById("puzzleTitle");
+      const puzzleHint = document.getElementById("puzzleHint");
+      const puzzleBoard = document.getElementById("puzzleBoard");
+      const statusMsg = document.getElementById("statusMsg");
+      const retryBtn = document.getElementById("retryBtn");
+      const giftStage = document.getElementById("giftStage");
+      const greetingPage = document.getElementById("greetingPage");
+      const ribbonTrack = document.getElementById("ribbonTrack");
+      const ribbonHandle = document.getElementById("ribbonHandle");
+      const ribbonFill = document.getElementById("ribbonFill");
 
-      if (idx === 8) {
-        puzzleTitle.textContent = "المرحلة 9: العد التنازلي";
-        puzzleHint.textContent = "اضغط على الأرقام من الأكبر للأصغر (من 9 إلى 1).";
-        const nums = shuffleArr([1, 2, 3, 4, 5, 6, 7, 8, 9]);
-        let target = 9, locked = false;
-        nums.forEach((n) => {
-          const b = document.createElement("button"); b.type = "button"; b.className = "tile"; b.textContent = String(n);
-          b.onclick = () => {
-            getAudioCtx(); if (locked) return;
-            if (n === target) {
-              playTapSound(760 - (9 - target) * 35); b.classList.add("flash"); target--;
-              if (target < 1) { locked = true; onPuzzleSuccess(tiles); }
-            } else { locked = true; onPuzzleError(b); }
-          };
-          tiles.push(b); grid.appendChild(b);
-        });
-        puzzleBoard.appendChild(grid);
-        statusMsg.textContent = "ابدأ بالرقم 9...";
-        return;
-      }
+      function clearTimers() { timers.forEach((t) => clearTimeout(t)); timers = []; }
+      function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+      function shuffleArr(arr) { return [...arr].sort(() => Math.random() - 0.5); }
 
-      if (idx === 9) {
-        puzzleTitle.textContent = "المرحلة 10: الومضة الجماعية";
-        puzzleHint.textContent = "احفظ المربعات الـ 4 اللي تضيء معاً ثم اضغط عليها بأي ترتيب.";
-        const lit = [0, 2, 6, 8];
-        let picked = 0, locked = true;
-        for (let i = 0; i < 9; i++) {
-          const b = document.createElement("button"); b.type = "button"; b.className = "tile"; b.textContent = "✦";
-          b.onclick = () => {
-            getAudioCtx(); if (locked || b.classList.contains("flash")) return;
-            if (lit.includes(i)) {
-              playTapSound(620 + picked * 45); b.classList.add("flash"); picked++;
-              if (picked === lit.length) { locked = true; onPuzzleSuccess(tiles); }
-            } else { locked = true; onPuzzleError(b); }
-          };
-          tiles.push(b); grid.appendChild(b);
-        }
-        puzzleBoard.appendChild(grid);
-        statusMsg.textContent = "احفظ المربعات المضيئة...";
-        lit.forEach((c) => tiles[c].classList.add("flash"));
+      function openStagesFromIntro() {
+        if (started) return;
+        started = true;
+        getAudioCtx();
         playSuccessSound();
-        timers.push(setTimeout(() => {
-          lit.forEach((c) => tiles[c].classList.remove("flash"));
-          locked = false;
-          statusMsg.textContent = "اضغط على المربعات الـ 4 اللي أضاءت";
-        }, 1050));
-        return;
+        stage = 0;
+        if (introBox) introBox.style.display = "none";
+        if (stagePage) stagePage.classList.add("show");
+        renderStage();
       }
 
-      puzzleTitle.textContent = "المرحلة 11 والأخيرة: مفتاح الهدية";
-      puzzleHint.textContent = "احفظ النمط الأخير من 6 خطوات لتنزل الهدية!";
-      const seq = [1, 5, 7, 3, 4, 8];
-      let step = 0, locked = true;
-      for (let i = 0; i < 9; i++) {
-        const b = document.createElement("button"); b.type = "button"; b.className = "tile"; b.textContent = "🎁";
-        b.onclick = () => {
-          getAudioCtx(); if (locked) return;
-          if (i === seq[step]) {
-            playTapSound(580 + step * 40); b.classList.add("flash");
-            timers.push(setTimeout(() => b.classList.remove("flash"), 140));
-            step++;
-            if (step === seq.length) { locked = true; onPuzzleSuccess(tiles); }
-          } else { locked = true; onPuzzleError(b); }
-        };
-        tiles.push(b); grid.appendChild(b);
+      if (closeIntroBtn) {
+        closeIntroBtn.addEventListener("click", openStagesFromIntro);
       }
-      puzzleBoard.appendChild(grid);
-      statusMsg.textContent = "النمط الأخير — ركّز جيداً...";
-      seq.forEach((c, k) => {
-        timers.push(set
+
+      function renderStage() {
+        clearTimers();
+        puzzleBoard.innerHTML = "";
+        statusMsg.textContent = "";
+        statusMsg.classList.remove("err");
+        retryBtn.classList.remove("show");
+        puzzleArea.style.display = "none";
+        giftStage.classList.remove("show");
+        greetingPage.classList.remove("show");
+
+        if (stage < TOTAL_STAGES) {
+          stagePage.classList.add("show");
+          puzzleArea.style.display = "block";
+          stageBadge.textContent = `المرحلة ${stage + 1} من ${TOTAL_STAGES}`;
+          runUniqueStage(stage);
+        } else if (stage === TOTAL_STAGES) {
+          stagePage.classList.add("show");
+          giftStage.classList.add("show");
+          ribbonHandle.style.transform = "translateX(0px)";
+          ribbonFill.style.width = "0%";
+          playGiftDropSound();
+        } else {
+          stagePage.classList.remove("show");
+          greetingPage.classList.add("show");
+          playPartyBlower();
+          setTimeout(() => playXylophoneBirthday(), 500);
+        }
+      }
+
+      function onPuzzleSuccess(tiles) {
+        tiles.forEach((t) => t.classList.add("solved"));
+        playSuccessSound();
+        statusMsg.textContent = "ممتاز! ننتقل للمرحلة التالية...";
+        timers.push(setTimeout(() => { stage++; renderStage(); }, 480));
+      }
+
+      function onPuzzleError(tile) {
+        tile.classList.add("wrong");
+        playWrongSound();
+        statusMsg.textContent = "غلطة بسيطة! اضغط إعادة لتجربة نفس المرحلة";
+        statusMsg.classList.add("err");
+        retryBtn.classList.add("show");
+      }
+
+      function runUniqueStage(idx) {
+        const grid = document.createElement("div");
+        grid.className = "grid-3";
+        const tiles = [];
+
+        if (idx === 0) {
+          puzzleTitle.textContent = "المرحلة 1: نمط المربعات";
+          puzzleHint.textContent = "احفظ المربعات اللي تضيء وأعد الضغط عليها بنفس الترتيب.";
+          const seq = [0, 4, 8, 2];
+          let step = 0, locked = true;
+          for (let i = 0; i < 9; i++) {
+            const b = document.createElement("button"); b.type = "button"; b.className = "tile"; b.textContent = "✦";
+            b.onclick = () => {
+              getAudioCtx(); if (locked) return;
+              if (i === seq[step]) {
+                playTapSound(560 + step * 40); b.classList.add("flash");
+                timers.push(setTimeout(() => b.classList.remove("flash"), 160));
+                step++;
+                if (step === seq.length) { locked = true; onPuzzleSuccess(tiles); }
+              } else { locked = true; onPuzzleError(b); }
+            };
+            tiles.push(b); grid.appendChild(b);
+          }
+          puzzleBoard.appendChild(grid);
+          statusMsg.textContent = "احفظ النمط...";
+          seq.forEach((c, k) => {
+            timers.push(setTimeout(() => { tiles[c].classList.add("flash"); playTapSound(430 + k * 35); }, k * 500 + 200));
+            timers.push(setTimeout(() => { tiles[c].classList.remove("flash"); }, k * 500 + 480));
+          });
+          timers.push(setTimeout(() => { locked = false; statusMsg.textContent = "أعد النمط بالترتيب"; }, seq.length * 500 + 200));
+          return;
+        }
+
+        if (idx === 1) {
+          puzzleTitle.textContent = "المرحلة 2: النمط العكسي";
+          puzzleHint.textContent = "شاهد النمط ثم اضغط عليه من الآخر للأول (بالعكس)!";
+          const showSeq = [1, 4, 7];
+          const seq = [...showSeq].reverse();
+          let step = 0, locked = true;
+          for (let i = 0; i < 9; i++) {
+            const b = document.createElement("button"); b.type = "button"; b.className = "tile"; b.textContent = "◈";
+            b.onclick = () => {
+              getAudioCtx(); if (locked) return;
+              if (i === seq[step]) {
+                playTapSound(600 + step * 50); b.classList.add("flash");
+                step++;
+                if (step === seq.length) { locked = true; onPuzzleSuccess(tiles); }
+              } else { locked = true; onPuzzleError(b); }
+            };
+            tiles.push(b); grid.appendChild(b);
+          }
+          puzzleBoard.appendChild(grid);
+          showSeq.forEach((c, k) => {
+            timers.push(setTimeout(() => { tiles[c].classList.add("flash"); playTapSound(450 + k * 40); }, k * 520 + 200));
+            timers.push(setTimeout(() => { tiles[c].classList.remove("flash"); }, k * 520 + 480));
+          });
+          timers.push(setTimeout(() => { locked = false; statusMsg.textContent = "اضغطها بالعكس الآن"; }, showSeq.length * 520 + 200));
+          return;
+        }
+
+        if (idx === 2) {
+          puzzleTitle.textContent = "المرحلة 3: تسلسل الأرقام";
+          puzzleHint.textContent = "اضغط على الأرقام بالترتيب من 1 إلى 9.";
+          const nums = shuffleArr([1, 2, 3, 4, 5, 6, 7, 8, 9]);
+          let next = 1, locked = false;
+          nums.forEach((n) => {
+            const b = document.createElement("button"); b.type = "button"; b.className = "tile"; b.textContent = String(n);
+            b.onclick = () => {
+              getAudioCtx(); if (locked) return;
+              if (n === next) {
+                playTapSound(480 + next * 35); b.classList.add("flash"); next++;
+                if (next > 9) { locked = true; onPuzzleSuccess(tiles); }
+              } else { locked = true; onPuzzleError(b); }
+            };
+            tiles.push(b); grid.appendChild(b);
+          });
+          puzzleBoard.appendChild(grid);
+          statusMsg.textContent = "ابدأ بـ 1 ثم 2...";
+          return;
+        }
+
+        if (idx === 3) {
+          puzzleTitle.textContent = "المرحلة 4: زوجي ثم فردي";
+          puzzleHint.textContent = "اضغط الأرقام الزوجية (2، 4، 6، 8) ثم الفردية (1، 3، 5، 7، 9).";
+          const order = [2, 4, 6, 8, 1, 3, 5, 7, 9];
+          const boardNums = shuffleArr(order);
+          let step = 0, locked = false;
+          boardNums.forEach((n) => {
+            const b = document.createElement("button"); b.type = "button"; b.className = "tile"; b.textContent = String(n);
+            b.onclick = () => {
+              getAudioCtx(); if (locked) return;
+              if (n === order[step]) {
+                playTapSound(520 + step * 30); b.classList.add("flash"); step++;
+                if (step === order.length) { locked = true; onPuzzleSuccess(tiles); }
+              } else { locked = true; onPuzzleError(b); }
+            };
+            tiles.push(b); grid.appendChild(b);
+          });
+          puzzleBoard.appendChild(grid);
+          return;
+        }
+
+        if (idx === 4) {
+          puzzleTitle.textContent = "المرحلة 5: النجمة المخفية";
+          puzzleHint.textContent = "احفظ مكان النجمة ★ قبل ما تختفي ثم اضغط عليها.";
+          const target = randInt(0, 8);
+          let locked = true;
+          for (let i = 0; i < 9; i++) {
+            const b = document.createElement("button"); b.type = "button"; b.className = "tile";
+            b.textContent = i === target ? "★" : "·";
+            if (i === target) b.classList.add("flash");
+            b.onclick = () => {
+              getAudioCtx(); if (locked) return;
+              if (i === target) { b.textContent = "★"; locked = true; onPuzzleSuccess(tiles); }
+              else { locked = true; onPuzzleError(b); }
+            };
+            tiles.push(b); grid.appendChild(b);
+          }
+          puzzleBoard.appendChild(grid);
+          statusMsg.textContent = "ركّز في مكان ★...";
+          timers.push(setTimeout(() => {
+            tiles[target].classList.remove("flash");
+            tiles.forEach((t) => { t.textContent = "□"; });
+            locked = false;
+            statusMsg.textContent = "وين كانت النجمة؟";
+          }, 900));
+          return;
+        }
+
+        if (idx === 5) {
+          puzzleTitle.textContent = "المرحلة 6: مجموع 10";
+          puzzleHint.textContent = "اختر رقمين من الشبكة مجموعهم يساوي 10.";
+          const vals = shuffleArr([1, 2, 3, 4, 5, 6, 7, 8, 9]);
+          let first = null, locked = false;
+          vals.forEach((n, i) => {
+            const b = document.createElement("button"); b.type = "button"; b.className = "tile"; b.textContent = String(n);
+            b.onclick = () => {
+              getAudioCtx(); if (locked) return;
+              playTapSound(600);
+              if (first === null) {
+                first = { n, i, b }; b.classList.add("flash");
+                statusMsg.textContent = `اخترت ${n} — اختر الرقم المكمل للـ 10`;
+              } else {
+                if (first.i === i) return;
+                locked = true;
+                if (first.n + n === 10) { b.classList.add("flash"); onPuzzleSuccess([first.b, b]); }
+                else { onPuzzleError(b); }
+              }
+            };
+            tiles.push(b); grid.appendChild(b);
+          });
+          puzzleBoard.appendChild(grid);
+          return;
+        }
+
+        if (idx === 6) {
+          puzzleTitle.textContent = "المرحلة 7: التوأم";
+          puzzleHint.textContent = "اضغط على المربعين اللي فيهم رمز ♥ فقط.";
+          const symbols = shuffleArr(["♥", "♥", "♦", "♣", "♠", "☀", "☾", "☁", "❄"]);
+          let found = 0, locked = false;
+          symbols.forEach((sym) => {
+            const b = document.createElement("button"); b.type = "button"; b.className = "tile"; b.textContent = sym;
+            b.onclick = () => {
+              getAudioCtx(); if (locked || b.classList.contains("flash")) return;
+              if (sym === "♥") {
+                playTapSound(660); b.classList.add("flash"); found++;
+                if (found === 2) { locked = true; onPuzzleSuccess(tiles.filter((t) => t.textContent === "♥")); }
+              } else { locked = true; onPuzzleError(b); }
+            };
+            tiles.push(b); grid.appendChild(b);
+          });
+          puzzleBoard.appendChild(grid);
+          return;
+        }
+
+        if (idx === 7) {
+          puzzleTitle.textContent = "المرحلة 8: سلسلة المربعات";
+          puzzleHint.textContent = "احفظ تسلسل المربعات الـ 5 وأعد الضغط عليه.";
+          const seq = [4, 0, 2, 8, 6];
+          let step = 0, locked = true;
+          for (let i = 0; i < 9; i++) {
+            const b = document.createElement("button"); b.type = "button"; b.className = "tile"; b.textContent = "❖";
+            b.onclick = () => {
+              getAudioCtx(); if (locked) return;
+              if (i === seq[step]) {
+                playTapSound(540 + step * 40); b.classList.add("flash");
+                timers.push(setTimeout(() => b.classList.remove("flash"), 150));
+                step++;
+                if (step === seq.length) { locked = true; onPuzzleSuccess(tiles); }
+              } else { locked = true; onPuzzleError(b); }
+            };
+            tiles.push(b); grid.appendChild(b);
+          }
+          puzzleBoard.appendChild(grid);
+          statusMsg.textContent = "احفظ الـ 5 خطوات...";
+          seq.forEach((c, k) => {
+            timers.push(setTimeout(() => { tiles[c].classList.add("flash"); playTapSound(420 + k * 35); }, k * 470 + 200));
+            timers.push(setTimeout(() => { tiles[c].classList.remove("flash"); }, k * 470 + 440));
+          });
+          timers.push(setTimeout(() => { locked = false; statusMsg.textContent = "أعد النمط الآن"; }, seq.length * 470 + 200));
+          return;
+        }
+
+        if (idx === 8) {
+          puzzleTitle.textContent = "المرحلة 9: العد التنازلي";
+          puzzleHint.textContent = "اضغط على الأرقام من الأكبر للأصغر (من 9 إلى 1).";
+          const nums = shuffleArr([1, 2, 3, 4, 5, 6, 7, 8, 9]);
+          let target = 9, locked = false;
+          nums.forEach((n) => {
+            const b = document.createElement("button"); b.type = "button"; b.className = "tile"; b.textContent = String(n);
+            b.onclick = () => {
+              getAudioCtx(); if (locked) return;
+              if (n === target) {
+                playTapSound(760 - (9 - target) * 35); b.classList.add("flash"); target--;
+                if (target < 1) { locked = true; onPuzzleSuccess(tiles); }
+              } else { locked = true; onPuzzleError(b); }
+            };
+            tiles.push(b); grid.appendChild(b);
+          });
+          puzzleBoard.appendChild(grid);
+          statusMsg.textContent = "ابدأ بالرقم 9...";
+          return;
+        }
+
+        if (idx === 9) {
+          puzzleTitle.textContent = "المرحلة 10: الومضة الجماعية";
+          puzzleHint.textContent = "احفظ المربعات الـ 4 اللي تضيء معاً ثم اضغط عليها بأي ترتيب.";
+          const lit = [0, 2, 6, 8];
+          let picked = 0, locked = true;
+          for (let i = 0; i < 9; i++) {
+            const b = document.createElement("button"); b.type = "button"; b.className = "tile"; b.textContent = "✦";
+            b.onclick = () => {
+              getAudioCtx(); if (locked || b.classList.contains("flash")) return;
+              if (lit.includes(i)) {
+                playTapSound(620 + picked * 45); b.classList.add("flash"); picked++;
+                if (picked === lit.length) { locked = true; onPuzzleSuccess(tiles); }
+              } else { locked = true; onPuzzleError(b); }
+            };
+            tiles.push(b); grid.appendChild(b);
