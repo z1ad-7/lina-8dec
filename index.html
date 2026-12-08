@@ -704,3 +704,100 @@
                 playTapSound(620 + picked * 45); b.classList.add("flash"); picked++;
                 if (picked === lit.length) { locked = true; onPuzzleSuccess(tiles); }
               } else { locked = true; onPuzzleError(b); }
+            };
+            tiles.push(b); grid.appendChild(b);
+          }
+          puzzleBoard.appendChild(grid);
+          statusMsg.textContent = "احفظ المربعات المضيئة...";
+          lit.forEach((c) => tiles[c].classList.add("flash"));
+          playSuccessSound();
+          timers.push(setTimeout(() => {
+            lit.forEach((c) => tiles[c].classList.remove("flash"));
+            locked = false;
+            statusMsg.textContent = "اضغط على المربعات الـ 4 اللي أضاءت";
+          }, 1050));
+          return;
+        }
+
+        puzzleTitle.textContent = "المرحلة 11 والأخيرة: مفتاح الهدية";
+        puzzleHint.textContent = "احفظ النمط الأخير من 6 خطوات لتنزل الهدية!";
+        const seq = [1, 5, 7, 3, 4, 8];
+        let step = 0, locked = true;
+        for (let i = 0; i < 9; i++) {
+          const b = document.createElement("button"); b.type = "button"; b.className = "tile"; b.textContent = "🎁";
+          b.onclick = () => {
+            getAudioCtx(); if (locked) return;
+            if (i === seq[step]) {
+              playTapSound(580 + step * 40); b.classList.add("flash");
+              timers.push(setTimeout(() => b.classList.remove("flash"), 140));
+              step++;
+              if (step === seq.length) { locked = true; onPuzzleSuccess(tiles); }
+            } else { locked = true; onPuzzleError(b); }
+          };
+          tiles.push(b); grid.appendChild(b);
+        }
+        puzzleBoard.appendChild(grid);
+        statusMsg.textContent = "النمط الأخير — ركّز جيداً...";
+        seq.forEach((c, k) => {
+          timers.push(setTimeout(() => { tiles[c].classList.add("flash"); playTapSound(450 + k * 35); }, k * 450 + 200));
+          timers.push(setTimeout(() => { tiles[c].classList.remove("flash"); }, k * 450 + 420));
+        });
+        timers.push(setTimeout(() => { locked = false; statusMsg.textContent = "أعد النمط الأخير لفتح الهدية!"; }, seq.length * 450 + 200));
+      }
+
+      retryBtn.onclick = () => { playTapSound(460); renderStage(); };
+
+      let dragging = false, startX = 0;
+      const maxPull = () => Math.max(40, (ribbonTrack.clientWidth || 320) - (ribbonHandle.clientWidth || 50) - 8);
+      const onStart = (e) => {
+        if (stage !== TOTAL_STAGES) return;
+        getAudioCtx(); dragging = true;
+        startX = e.touches ? e.touches[0].clientX : e.clientX;
+        playTapSound(640);
+      };
+      const onMove = (e) => {
+        if (!dragging || stage !== TOTAL_STAGES) return;
+        const x = e.touches ? e.touches[0].clientX : e.clientX;
+        const dx = Math.min(0, Math.max(-maxPull(), x - startX));
+        ribbonHandle.style.transform = `translateX(${dx}px)`;
+        const pct = Math.min(100, Math.round((Math.abs(dx) / maxPull()) * 100));
+        ribbonFill.style.width = `${pct}%`;
+        if (Math.abs(dx) >= maxPull() * 0.84) {
+          dragging = false;
+          ribbonHandle.style.transform = `translateX(${-maxPull()}px)`;
+          ribbonFill.style.width = "100%";
+          stage = TOTAL_STAGES + 1;
+          renderStage();
+        }
+      };
+      const onEnd = () => {
+        if (!dragging) return;
+        dragging = false;
+        if (stage === TOTAL_STAGES) {
+          ribbonHandle.style.transform = "translateX(0px)";
+          ribbonFill.style.width = "0%";
+        }
+      };
+
+      ribbonHandle.addEventListener("mousedown", onStart);
+      ribbonHandle.addEventListener("touchstart", onStart, { passive: true });
+      window.addEventListener("mousemove", onMove);
+      window.addEventListener("touchmove", onMove, { passive: true });
+      window.addEventListener("mouseup", onEnd);
+      window.addEventListener("touchend", onEnd);
+
+      document.getElementById("replayTuneBtn").onclick = () => {
+        playPartyBlower();
+        setTimeout(() => playXylophoneBirthday(), 500);
+      };
+      document.getElementById("restartAllBtn").onclick = () => {
+        started = false;
+        playTapSound(480);
+        greetingPage.classList.remove("show");
+        stagePage.classList.remove("show");
+        introBox.style.display = "block";
+      };
+    })();
+  </script>
+</body>
+</html>
