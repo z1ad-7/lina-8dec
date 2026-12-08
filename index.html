@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>8 ديسمبر — رسالة، عد تنازلي، و3 ألغاز</title>
+  <title>8 ديسمبر — تحدي 11 لغز وبطاقة لينا</title>
   <style>
     * {
       box-sizing: border-box;
@@ -29,11 +29,11 @@
 
     .card {
       width: 100%;
-      max-width: 630px;
+      max-width: 640px;
       background: linear-gradient(180deg, rgba(15, 23, 42, 0.94), rgba(9, 13, 24, 0.96));
       border: 1px solid rgba(251, 191, 36, 0.22);
       border-radius: 26px;
-      padding: 28px 20px;
+      padding: 26px 18px;
       box-shadow: 0 25px 65px rgba(0, 0, 0, 0.65), 0 0 40px rgba(251, 191, 36, 0.06);
     }
 
@@ -41,36 +41,35 @@
       background: linear-gradient(145deg, rgba(251, 191, 36, 0.16), rgba(56, 189, 248, 0.08));
       border: 1px solid rgba(251, 191, 36, 0.4);
       border-radius: 18px;
-      padding: 18px 16px;
-      margin-bottom: 18px;
+      padding: 16px 14px;
+      margin-bottom: 16px;
       line-height: 1.8;
-      font-size: 1.02rem;
+      font-size: 1rem;
       color: #fefce8;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
     }
 
     .opening-note strong {
       display: block;
       color: #fbbf24;
-      font-size: 0.94rem;
-      margin-bottom: 6px;
+      font-size: 0.92rem;
+      margin-bottom: 4px;
     }
 
     .badge {
       display: inline-block;
-      padding: 6px 16px;
+      padding: 5px 15px;
       border-radius: 999px;
       background: linear-gradient(90deg, rgba(251, 191, 36, 0.2), rgba(245, 158, 11, 0.12));
       border: 1px solid rgba(251, 191, 36, 0.35);
       color: #fbbf24;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       font-weight: 800;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     h1 {
-      font-size: 1.72rem;
-      margin-bottom: 8px;
+      font-size: 1.65rem;
+      margin-bottom: 6px;
       background: linear-gradient(90deg, #fffbeb, #fde68a, #f8fafc);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -78,89 +77,85 @@
 
     .subtitle {
       color: #cbd5e1;
-      font-size: 0.94rem;
-      margin-bottom: 20px;
+      font-size: 0.92rem;
+      margin-bottom: 18px;
     }
 
     .timer {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-bottom: 22px;
+      gap: 8px;
+      margin-bottom: 20px;
     }
 
     .time-box {
       background: linear-gradient(160deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.95));
       border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 16px;
-      padding: 14px 6px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      border-radius: 15px;
+      padding: 12px 6px;
     }
 
     .num {
-      font-size: 1.55rem;
+      font-size: 1.45rem;
       font-weight: 800;
       color: #fbbf24;
       display: block;
     }
 
     .label {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: #94a3b8;
-      margin-top: 4px;
+      margin-top: 3px;
       display: block;
     }
 
     .puzzles-box {
-      background: rgba(2, 6, 23, 0.75);
+      background: rgba(2, 6, 23, 0.78);
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 22px;
-      padding: 20px 14px;
+      padding: 18px 14px;
     }
 
-    .steps {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
+    .progress-wrap {
       margin-bottom: 16px;
-      flex-wrap: wrap;
     }
 
-    .step-pill {
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.82rem;
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
       font-weight: 700;
-      background: rgba(30, 41, 59, 0.85);
-      color: #94a3b8;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      transition: all 0.2s ease;
+      color: #fde68a;
+      margin-bottom: 6px;
     }
 
-    .step-pill.active {
-      background: #fbbf24;
-      color: #0f172a;
-      border-color: #fbbf24;
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(30, 41, 59, 0.9);
+      overflow: hidden;
     }
 
-    .step-pill.done {
-      background: rgba(6, 95, 70, 0.55);
-      color: #6ee7b7;
-      border-color: #34d399;
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #fbbf24, #34d399);
+      transition: width 0.25s ease;
     }
 
     .puzzle-title {
-      font-size: 1.14rem;
+      font-size: 1.15rem;
       font-weight: 800;
       margin-bottom: 8px;
       color: #fef08a;
     }
 
     .puzzle-hint {
-      font-size: 0.88rem;
-      color: #94a3b8;
+      font-size: 0.9rem;
+      color: #cbd5e1;
       margin-bottom: 14px;
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
     .grid-3 {
@@ -173,18 +168,21 @@
 
     .tile {
       aspect-ratio: 1 / 1;
-      border-radius: 15px;
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
       background: linear-gradient(145deg, #1e293b, #0f172a);
       color: #f8fafc;
-      font-size: 1.25rem;
+      font-size: 1.35rem;
       font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
       transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease;
       box-shadow: 0 6px 14px rgba(0, 0, 0, 0.28);
     }
 
-    .tile:hover:not(:disabled) {
+    .tile:hover {
       transform: translateY(-2px);
       border-color: #fbbf24;
     }
@@ -193,7 +191,8 @@
       background: linear-gradient(145deg, #fbbf24, #f59e0b);
       color: #0f172a;
       border-color: #fef08a;
-      box-shadow: 0 0 18px rgba(251, 191, 36, 0.55);
+      box-shadow: 0 0 20px rgba(251, 191, 36, 0.65);
+      transform: scale(1.04);
     }
 
     .tile.solved {
@@ -207,25 +206,39 @@
       border-color: #f87171;
     }
 
-    .vault-display {
-      font-size: 1.5rem;
-      letter-spacing: 8px;
-      font-weight: 800;
-      color: #fbbf24;
-      background: #0f172a;
-      border: 1px solid rgba(251, 191, 36, 0.35);
-      border-radius: 12px;
-      padding: 10px 14px;
-      max-width: 220px;
-      margin: 0 auto 12px;
-    }
-
     .status-msg {
       min-height: 24px;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 700;
       color: #38bdf8;
       margin-top: 8px;
+    }
+
+    .status-msg.error-text {
+      color: #f87171;
+    }
+
+    .retry-btn {
+      display: none;
+      margin: 10px auto 0;
+      border: 1px solid rgba(248, 113, 113, 0.55);
+      border-radius: 12px;
+      padding: 9px 18px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      background: rgba(185, 28, 28, 0.25);
+      color: #fecaca;
+      transition: transform 0.12s ease, background 0.2s ease;
+    }
+
+    .retry-btn.show {
+      display: inline-block;
+    }
+
+    .retry-btn:hover {
+      background: rgba(220, 38, 38, 0.45);
+      transform: translateY(-1px);
     }
 
     .gift-stage {
@@ -242,25 +255,13 @@
       display: inline-block;
       margin-bottom: 10px;
       animation: giftFallBounce 0.85s cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
-      filter: drop-shadow(0 12px 20px rgba(251, 191, 36, 0.25));
     }
 
     @keyframes giftFallBounce {
-      0% {
-        transform: translateY(-220px) scale(0.75) rotate(-10deg);
-        opacity: 0;
-      }
-      65% {
-        transform: translateY(10px) scale(1.06) rotate(4deg);
-        opacity: 1;
-      }
-      82% {
-        transform: translateY(-8px) scale(0.98) rotate(-2deg);
-      }
-      100% {
-        transform: translateY(0) scale(1) rotate(0deg);
-        opacity: 1;
-      }
+      0% { transform: translateY(-220px) scale(0.75) rotate(-10deg); opacity: 0; }
+      65% { transform: translateY(10px) scale(1.06) rotate(4deg); opacity: 1; }
+      82% { transform: translateY(-8px) scale(0.98) rotate(-2deg); }
+      100% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
     }
 
     .gift-caption {
@@ -285,7 +286,6 @@
       justify-content: center;
       user-select: none;
       touch-action: none;
-      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.5);
     }
 
     .ribbon-fill {
@@ -323,71 +323,99 @@
       justify-content: center;
       cursor: grab;
       z-index: 2;
-      box-shadow: 0 4px 14px rgba(251, 191, 36, 0.45);
-      transition: transform 0.08s linear;
     }
 
-    .ribbon-handle:active {
-      cursor: grabbing;
+    /* صفحة بطاقة التهنئة الكاملة */
+    body.full-greeting-mode {
+      padding: 0;
+      align-items: stretch;
+      justify-content: stretch;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(16, 185, 129, 0.22), transparent 42%),
+        radial-gradient(circle at 80% 25%, rgba(251, 191, 36, 0.2), transparent 45%),
+        radial-gradient(circle at bottom, rgba(56, 189, 248, 0.16), transparent 45%),
+        linear-gradient(180deg, #0b1726 0%, #060b14 100%);
     }
 
-    .greeting-card {
+    body.full-greeting-mode .card {
+      max-width: 100%;
+      min-height: 100vh;
+      border-radius: 0;
+      border: none;
+      background: transparent;
+      box-shadow: none;
+      padding: 0;
+      display: flex;
+    }
+
+    .greeting-full-page {
       display: none;
-      background: linear-gradient(150deg, rgba(16, 185, 129, 0.16), rgba(251, 191, 36, 0.08), rgba(56, 189, 248, 0.12));
-      border: 1px solid rgba(52, 211, 153, 0.45);
-      border-radius: 20px;
-      padding: 22px 18px;
-      line-height: 1.95;
-      color: #ecfdf5;
-      font-size: 1rem;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      width: 100%;
+      min-height: 100vh;
+      padding: 36px 22px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
     }
 
-    .greeting-card.show {
-      display: block;
-      animation: fadePop 0.45s ease;
+    .greeting-full-page.show {
+      display: flex;
+      animation: fadePop 0.55s ease;
+    }
+
+    .greeting-inner {
+      width: 100%;
+      max-width: 720px;
+      background: linear-gradient(155deg, rgba(16, 185, 129, 0.15), rgba(251, 191, 36, 0.08), rgba(15, 23, 42, 0.85));
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      border-radius: 28px;
+      padding: 32px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 45px rgba(52, 211, 153, 0.12);
+      line-height: 2.05;
+      color: #ecfdf5;
+      font-size: 1.08rem;
     }
 
     @keyframes fadePop {
-      from {
-        opacity: 0;
-        transform: translateY(12px) scale(0.98);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    .greeting-card h2 {
+    .greeting-inner .date-tag {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.4);
       color: #6ee7b7;
-      font-size: 1.32rem;
+      font-size: 0.85rem;
+      font-weight: 800;
       margin-bottom: 12px;
+    }
+
+    .greeting-inner h2 {
+      color: #fef08a;
+      font-size: 1.65rem;
+      margin-bottom: 18px;
     }
 
     .actions-row {
       display: flex;
       justify-content: center;
-      gap: 10px;
+      gap: 12px;
       flex-wrap: wrap;
-      margin-top: 16px;
+      margin-top: 24px;
     }
 
     .btn {
       border: none;
       border-radius: 12px;
-      padding: 10px 16px;
-      font-size: 0.9rem;
+      padding: 11px 18px;
+      font-size: 0.92rem;
       font-weight: 700;
       cursor: pointer;
       background: rgba(255, 255, 255, 0.12);
       color: #f8fafc;
-      transition: background 0.2s ease, transform 0.12s ease;
-    }
-
-    .btn:hover {
-      background: rgba(255, 255, 255, 0.2);
-      transform: translateY(-1px);
     }
 
     .btn.gold {
@@ -397,69 +425,75 @@
   </style>
 </head>
 <body>
-  <main class="card">
-    <section class="opening-note" aria-label="رسالة البداية">
-      <strong>رسالتي لك أول ما تنورين الموقعي</strong>
-      <p id="yourMessage">اول ما يخلص العد التنازلي راح يفتح (っ’ヮ’c)</p>
-    </section>
+  <main class="card" id="mainCard">
+    <div id="challengeShell">
+      <section class="opening-note" aria-label="رسالة البداية">
+        <strong>رسالتي لك أول ما تنورين الموقعي</strong>
+        <p id="yourMessage">اول ما يخلص العد التنازلي راح يفتح (っ’ヮ’c)</p>
+      </section>
 
-    <div class="badge">8 ديسمبر 2026</div>
-    <h1 id="headline">العد التنازلي وتحدي الألغاز الثلاثة</h1>
-    <p class="subtitle" id="subtext">أنهِ الألغاز الثلاثة بالترتيب لتنزل الهدية وتفتح بطاقة التهنئة.</p>
+      <div class="badge">8 ديسمبر 2026</div>
+      <h1 id="headline">العد التنازلي وتحدي 11 لغز</h1>
+      <p class="subtitle" id="subtext">احفظ النمط في كل مربع وأعده بالترتيب لتنزل الهدية وتفتح صفحة التهنئة.</p>
 
-    <section class="timer" aria-label="العد التنازلي">
-      <div class="time-box">
-        <span class="num" id="days">00</span>
-        <span class="label">أيام</span>
-      </div>
-      <div class="time-box">
-        <span class="num" id="hours">00</span>
-        <span class="label">ساعات</span>
-      </div>
-      <div class="time-box">
-        <span class="num" id="minutes">00</span>
-        <span class="label">دقائق</span>
-      </div>
-      <div class="time-box">
-        <span class="num" id="seconds">00</span>
-        <span class="label">ثواني</span>
-      </div>
-    </section>
-
-    <section class="puzzles-box" aria-label="الألغاز الثلاثة والهدية وبطاقة التهنئة">
-      <div class="steps" id="stepsBar"></div>
-
-      <div id="puzzleArea">
-        <div class="puzzle-title" id="puzzleTitle"></div>
-        <p class="puzzle-hint" id="puzzleHint"></p>
-        <div id="puzzleBoard"></div>
-        <div class="status-msg" id="statusMsg"></div>
-      </div>
-
-      <div class="gift-stage" id="giftStage">
-        <div class="gift-drop" id="giftIcon">🎁</div>
-        <p class="gift-caption">نزلت الهدية! اسحب الشريط لفتحها</p>
-
-        <div class="ribbon-track" id="ribbonTrack">
-          <div class="ribbon-fill" id="ribbonFill"></div>
-          <span class="ribbon-hint-text">اسحب الشريط ←</span>
-          <div class="ribbon-handle" id="ribbonHandle">🎀</div>
+      <section class="timer" aria-label="العد التنازلي">
+        <div class="time-box">
+          <span class="num" id="days">00</span>
+          <span class="label">أيام</span>
         </div>
-      </div>
+        <div class="time-box">
+          <span class="num" id="hours">00</span>
+          <span class="label">ساعات</span>
+        </div>
+        <div class="time-box">
+          <span class="num" id="minutes">00</span>
+          <span class="label">دقائق</span>
+        </div>
+        <div class="time-box">
+          <span class="num" id="seconds">00</span>
+          <span class="label">ثواني</span>
+        </div>
+      </section>
 
-      <div class="greeting-card" id="greetingCard">
+      <section class="puzzles-box" aria-label="ألغاز المربعات والهدية">
+        <div class="progress-wrap" id="progressWrap">
+          <div class="progress-meta">
+            <span id="stageCounter">اللغز 1 من 11</span>
+            <span id="stagePercent">0%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+
+        <div id="puzzleArea">
+          <div class="puzzle-title" id="puzzleTitle"></div>
+          <p class="puzzle-hint" id="puzzleHint"></p>
+          <div id="puzzleBoard"></div>
+          <div class="status-msg" id="statusMsg"></div>
+          <button class="retry-btn" id="retryBtn" type="button">إعادة ↻</button>
+        </div>
+
+        <div class="gift-stage" id="giftStage">
+          <div class="gift-drop" id="giftIcon">🎁</div>
+          <p class="gift-caption">نزلت الهدية بعد 11 لغز! اسحب الشريط لفتح صفحة التهنئة</p>
+
+          <div class="ribbon-track" id="ribbonTrack">
+            <div class="ribbon-fill" id="ribbonFill"></div>
+            <span class="ribbon-hint-text">اسحب الشريط ←</span>
+            <div class="ribbon-handle" id="ribbonHandle">🎀</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="greeting-full-page" id="greetingFullPage" aria-label="بطاقة التهنئة الكاملة">
+      <div class="greeting-inner">
+        <span class="date-tag">8 ديسمبر • لينا</span>
         <h2>بطاقة التهنئة 💌</h2>
         <p id="finalGreetingText">
-          كل عام وأنتِ بخير يا لينا (›ᴗ‹) وبداية سنة جديدة مليانة بالخير والراحة واللحظات الحلوة اللي تبقى في الذاكرة والله يطول بصداقتنا ولا الله يحرمني من وجهك ياإني افضلك من كل الناس واني مااكلم شخص غيرك لاني ادور شخص يفهمني ويسعدني وانا من النوع اللي يدور على شخص واحد يفهمه ويرتاح معه وانتي اللي احتليتي ذا الشخص والله يثبتكي على ذا الشخص ولا يغير منك شيء لو ادور في دنيا كلها ماالقها زييك والله العظيم إنك احسن شخص عرفته وكل كلمه قلتها بكل جديه ولا اطبل في شيء واتمنى انك تقريها وانتي مبسوطه من اللي قرأتيه يا لينا
-        </p>
-        <div class="actions-row">
-          <button class="btn gold" id="replayTuneBtn" type="button">إعادة نغمة عيد الميلاد 🎵</button>
-          <button class="btn" id="restartAllBtn" type="button">إعادة الألغاز من البداية</button>
-        </div>
-      </div>
-    </section>
-  </main>
-    <script>
+          كل عام وأنتِ بخير يا لينا (›ᴗ‹) وبداية سنة جديدة مليانة بالخير والراحة واللحظات الحلوة اللي تبقى في الذاكرة والله
+            <script>
     let audioCtx = null;
     function getAudioCtx() {
       if (!audioCtx) {
@@ -643,7 +677,6 @@
     const secondsEl = document.getElementById("seconds");
     const headlineEl = document.getElementById("headline");
     const subtextEl = document.getElementById("subtext");
-
     const pad = (n) => String(Math.max(0, n)).padStart(2, "0");
 
     function updateCountdown() {
@@ -662,21 +695,40 @@
       minutesEl.textContent = pad(Math.floor((diff / (1000 * 60)) % 60));
       secondsEl.textContent = pad(Math.floor((diff / 1000) % 60));
     }
-
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
+    // 11 لغز أنماط مربعات (3x3) بتسلسل متصاعد
+    const PATTERN_PUZZLES = [
+      { title: "اللغز 1: نمط البداية", hint: "احفظ المربعات اللي تضيء وأعد الضغط عليها بنفس الترتيب.", seq: [0, 4, 8] },
+      { title: "اللغز 2: النمط المتقاطع", hint: "ركّز في ترتيب الإضاءة ثم أعدها.", seq: [2, 4, 6, 4] },
+      { title: "اللغز 3: موجة المربعات", hint: "احفظ النمط وأعد الضغط عليه.", seq: [0, 1, 2, 5, 8] },
+      { title: "اللغز 4: قفزة المربعات", hint: "انتبه للمربعات المضيئة ثم كررها.", seq: [1, 7, 3, 5, 4] },
+      { title: "اللغز 5: الزوايا والوسط", hint: "احفظ النمط من 5 خطوات وأعده.", seq: [0, 8, 2, 6, 4] },
+      { title: "اللغز 6: مسار الحروف", hint: "شاهد النمط بدقة ثم اضغط بنفس الترتيب.", seq: [6, 3, 0, 4, 7, 8] },
+      { title: "اللغز 7: دوامة المربعات", hint: "ركّز في كل ومضة ثم أعد النمط.", seq: [0, 1, 4, 7, 8, 5] },
+      { title: "اللغز 8: الذاكرة السريعة", hint: "احفظ النمط المكون من 6 مربعات وأعده.", seq: [2, 5, 8, 7, 4, 1] },
+      { title: "اللغز 9: تحدي الأنماط", hint: "تابع الإضاءة خطوة بخطوة ثم كررها.", seq: [3, 4, 5, 2, 6, 8, 0] },
+      { title: "اللغز 10: قبل الأخير", hint: "نمط أطول شوي — ركّز وأعده كامل.", seq: [1, 2, 4, 5, 7, 6, 3] },
+      { title: "اللغز 11 والأخير: مفتاح الهدية", hint: "أنهِ آخر نمط لتنزل الهدية!", seq: [0, 4, 2, 6, 8, 1, 7, 4] }
+    ];
+
+    const TOTAL_PUZZLES = PATTERN_PUZZLES.length;
     let stage = 0;
     let timers = [];
 
-    const stepsBarEl = document.getElementById("stepsBar");
+    const challengeShellEl = document.getElementById("challengeShell");
+    const stageCounterEl = document.getElementById("stageCounter");
+    const stagePercentEl = document.getElementById("stagePercent");
+    const progressFillEl = document.getElementById("progressFill");
     const puzzleAreaEl = document.getElementById("puzzleArea");
     const puzzleTitleEl = document.getElementById("puzzleTitle");
     const puzzleHintEl = document.getElementById("puzzleHint");
     const puzzleBoardEl = document.getElementById("puzzleBoard");
     const statusMsgEl = document.getElementById("statusMsg");
+    const retryBtn = document.getElementById("retryBtn");
     const giftStageEl = document.getElementById("giftStage");
-    const greetingCardEl = document.getElementById("greetingCard");
+    const greetingFullPageEl = document.getElementById("greetingFullPage");
     const replayTuneBtn = document.getElementById("replayTuneBtn");
     const restartAllBtn = document.getElementById("restartAllBtn");
 
@@ -689,103 +741,55 @@
       timers = [];
     }
 
-    function shuffle(arr) {
-      const copy = [...arr];
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
+    function updateProgress() {
+      if (stage < TOTAL_PUZZLES) {
+        stageCounterEl.textContent = `اللغز ${stage + 1} من ${TOTAL_PUZZLES}`;
+        const pct = Math.round((stage / TOTAL_PUZZLES) * 100);
+        stagePercentEl.textContent = `${pct}%`;
+        progressFillEl.style.width = `${pct}%`;
+      } else {
+        stageCounterEl.textContent = "اكتملت الألغاز الـ 11";
+        stagePercentEl.textContent = "100%";
+        progressFillEl.style.width = "100%";
       }
-      return copy;
-    }
-
-    function renderSteps() {
-      const labels = ["1. الترتيب", "2. حفظ النمط", "3. الخزانة", "الهدية", "التهنئة"];
-      stepsBarEl.innerHTML = "";
-      labels.forEach((txt, idx) => {
-        const pill = document.createElement("span");
-        pill.className = "step-pill";
-        if (idx === stage) pill.classList.add("active");
-        else if (idx < stage) pill.classList.add("done");
-        pill.textContent = txt;
-        stepsBarEl.appendChild(pill);
-      });
     }
 
     function renderStage() {
       clearTimers();
-      renderSteps();
+      updateProgress();
       puzzleBoardEl.innerHTML = "";
       statusMsgEl.textContent = "";
+      statusMsgEl.classList.remove("error-text");
+      retryBtn.classList.remove("show");
 
+      document.body.classList.remove("full-greeting-mode");
+      challengeShellEl.style.display = "block";
       puzzleAreaEl.style.display = "none";
       giftStageEl.classList.remove("show");
-      greetingCardEl.classList.remove("show");
+      greetingFullPageEl.classList.remove("show");
 
-      if (stage === 0) {
+      if (stage >= 0 && stage < TOTAL_PUZZLES) {
         puzzleAreaEl.style.display = "block";
-        loadOrderPuzzle();
-      } else if (stage === 1) {
-        puzzleAreaEl.style.display = "block";
-        loadPatternPuzzle();
-      } else if (stage === 2) {
-        puzzleAreaEl.style.display = "block";
-        loadVaultPuzzle();
-      } else if (stage === 3) {
+        runPatternGridPuzzle(PATTERN_PUZZLES[stage]);
+      } else if (stage === TOTAL_PUZZLES) {
         giftStageEl.classList.add("show");
         resetRibbon();
         playGiftDropSound();
-      } else if (stage >= 4) {
-        greetingCardEl.classList.add("show");
+      } else {
+        challengeShellEl.style.display = "none";
+        document.body.classList.add("full-greeting-mode");
+        greetingFullPageEl.classList.add("show");
         playPartyHornSound();
         setTimeout(() => playXylophoneBirthday(), 380);
       }
     }
 
-    function loadOrderPuzzle() {
-      puzzleTitleEl.textContent = "اللغز الأول: الترتيب";
-      puzzleHintEl.textContent = "اضغط الأرقام من 1 إلى 9 بالترتيب الصحيح.";
-      let nextNum = 1;
+    function runPatternGridPuzzle(puzzleData) {
+      puzzleTitleEl.textContent = puzzleData.title;
+      puzzleHintEl.textContent = puzzleData.hint;
 
-      const grid = document.createElement("div");
-      grid.className = "grid-3";
-
-      shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9]).forEach((num) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "tile";
-        btn.textContent = num;
-        btn.addEventListener("click", () => {
-          if (btn.classList.contains("solved")) return;
-          if (num === nextNum) {
-            playTapSound(520 + nextNum * 35, 0.08);
-            btn.classList.add("solved");
-            nextNum++;
-            statusMsgEl.textContent = nextNum <= 9 ? `التالي: ${nextNum}` : "أحسنتِ! انتقلنا للغز الثاني...";
-            if (nextNum === 10) {
-              playSuccessSound();
-              timers.push(setTimeout(() => {
-                stage = 1;
-                renderStage();
-              }, 550));
-            }
-          } else {
-            playWrongSound();
-            btn.classList.add("wrong");
-            statusMsgEl.textContent = "ترتيب غير صحيح — أعد المحاولة";
-            timers.push(setTimeout(() => renderStage(), 480));
-          }
-        });
-        grid.appendChild(btn);
-      });
-
-      puzzleBoardEl.appendChild(grid);
-    }
-
-    function loadPatternPuzzle() {
-      puzzleTitleEl.textContent = "اللغز الثاني: حفظ النمط";
-      puzzleHintEl.textContent = "ركّز في المربعات التي تضيء ثم أعد الضغط عليها بنفس النمط.";
-      const pattern = [0, 4, 8, 2];
-      let step = 0;
+      const seq = puzzleData.seq;
+      let idx = 0;
       let locked = true;
       const tiles = [];
 
@@ -793,136 +797,70 @@
       grid.className = "grid-3";
 
       for (let i = 0; i < 9; i++) {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "tile";
-        btn.textContent = "✦";
-        btn.addEventListener("click", () => {
-          if (locked || btn.classList.contains("solved")) return;
-          if (i === pattern[step]) {
-            playTapSound(600 + step * 60, 0.09, "triangle");
-            btn.classList.add("solved");
-            step++;
-            if (step === pattern.length) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "tile";
+        b.textContent = "✦";
+
+        b.onclick = () => {
+          getAudioCtx();
+          if (locked) return;
+
+          if (i === seq[idx]) {
+            playTapSound(580 + idx * 45, 0.08, "triangle");
+            b.classList.add("flash");
+            timers.push(setTimeout(() => b.classList.remove("flash"), 180));
+            idx++;
+            statusMsgEl.textContent = `أحسنتِ (${idx} من ${seq.length})`;
+
+            if (idx === seq.length) {
               locked = true;
+              tiles.forEach((t) => t.classList.add("solved"));
               playSuccessSound();
-              statusMsgEl.textContent = "ممتاز! فتحتِ المرحلة الثالثة...";
+              statusMsgEl.textContent = "ممتاز! ننتقل للي بعده...";
               timers.push(setTimeout(() => {
-                stage = 2;
+                stage++;
                 renderStage();
-              }, 550));
+              }, 500));
             }
           } else {
-            playWrongSound();
-            btn.classList.add("wrong");
-            statusMsgEl.textContent = "النمط غير صحيح — أعد المشاهدة";
             locked = true;
-            timers.push(setTimeout(() => renderStage(), 550));
+            b.classList.add("wrong");
+            playWrongSound();
+            statusMsgEl.textContent = "غلطة بسيطة! اضغط إعادة لتجربة نفس اللغز";
+            statusMsgEl.classList.add("error-text");
+            retryBtn.classList.add("show");
           }
-        });
-        tiles.push(btn);
-        grid.appendChild(btn);
+        };
+
+        tiles.push(b);
+        grid.appendChild(b);
       }
 
       puzzleBoardEl.appendChild(grid);
-      statusMsgEl.textContent = "شاهد النمط...";
+      statusMsgEl.textContent = "احفظ النمط الآن...";
 
-      pattern.forEach((cell, idx) => {
+      seq.forEach((cell, k) => {
         timers.push(setTimeout(() => {
           tiles[cell].classList.add("flash");
-          playTapSound(440 + idx * 50, 0.07, "sine");
-        }, idx * 600 + 250));
+          playTapSound(430 + k * 40, 0.07, "sine");
+        }, k * 540 + 250));
+
         timers.push(setTimeout(() => {
           tiles[cell].classList.remove("flash");
-        }, idx * 600 + 620));
+        }, k * 540 + 560));
       });
 
       timers.push(setTimeout(() => {
         locked = false;
-        statusMsgEl.textContent = "دورك الآن — أعد النمط";
-      }, pattern.length * 600 + 280));
+        statusMsgEl.textContent = "دورك — أعد النمط بالترتيب";
+      }, seq.length * 540 + 250));
     }
 
-    function loadVaultPuzzle() {
-      puzzleTitleEl.textContent = "اللغز الثالث: الخزانة";
-      puzzleHintEl.textContent = "أدخل رمز الخزانة المكوّن من 4 أرقام (تلميح: 8 ديسمبر بصيغة 0812).";
-      const secretCode = "0812";
-      let entered = "";
-
-      const display = document.createElement("div");
-      display.className = "vault-display";
-      display.textContent = "----";
-      puzzleBoardEl.appendChild(display);
-
-      const grid = document.createElement("div");
-      grid.className = "grid-3";
-
-      ["1", "2", "3", "4", "5", "6", "7", "8", "9"].forEach((digit) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "tile";
-        btn.textContent = digit;
-        btn.addEventListener("click", () => {
-          if (entered.length >= 4) return;
-          playTapSound(560, 0.07);
-          entered += digit;
-          display.textContent = entered.padEnd(4, "-");
-          if (entered.length === 4) checkVault();
-        });
-        grid.appendChild(btn);
-      });
-
-      const zeroBtn = document.createElement("button");
-      zeroBtn.type = "button";
-      zeroBtn.className = "tile";
-      zeroBtn.textContent = "0";
-      zeroBtn.addEventListener("click", () => {
-        if (entered.length >= 4) return;
-        playTapSound(520, 0.07);
-        entered += "0";
-        display.textContent = entered.padEnd(4, "-");
-        if (entered.length === 4) checkVault();
-      });
-
-      const clearBtn = document.createElement("button");
-      clearBtn.type = "button";
-      clearBtn.className = "tile";
-      clearBtn.textContent = "مسح";
-      clearBtn.addEventListener("click", () => {
-        playTapSound(360, 0.07);
-        entered = "";
-        display.textContent = "----";
-        statusMsgEl.textContent = "";
-      });
-
-      const checkBtn = document.createElement("button");
-      checkBtn.type = "button";
-      checkBtn.className = "tile";
-      checkBtn.textContent = "فتح";
-      checkBtn.addEventListener("click", checkVault);
-
-      function checkVault() {
-        if (entered === secretCode) {
-          display.style.color = "#6ee7b7";
-          statusMsgEl.textContent = "تم فتح الخزانة! تنزل الهدية الآن...";
-          playSuccessSound();
-          timers.push(setTimeout(() => {
-            stage = 3;
-            renderStage();
-          }, 550));
-        } else {
-          playWrongSound();
-          statusMsgEl.textContent = "الرمز غير صحيح — اضغط مسح وجرّب مرة أخرى";
-          entered = "";
-          display.textContent = "----";
-        }
-      }
-
-      grid.appendChild(clearBtn);
-      grid.appendChild(zeroBtn);
-      grid.appendChild(checkBtn);
-      puzzleBoardEl.appendChild(grid);
-    }
+    retryBtn.addEventListener("click", () => {
+      playTapSound(460, 0.08);
+      renderStage();
+    });
 
     let dragging = false;
     let startX = 0;
@@ -933,13 +871,13 @@
     }
 
     function getMaxPull() {
-      const trackWidth = ribbonTrack.clientWidth || 320;
-      const handleWidth = ribbonHandle.clientWidth || 48;
-      return Math.max(40, trackWidth - handleWidth - 8);
+      const tw = ribbonTrack.clientWidth || 320;
+      const hw = ribbonHandle.clientWidth || 48;
+      return Math.max(40, tw - hw - 8);
     }
 
     function onDragStart(e) {
-      if (stage !== 3) return;
+      if (stage !== TOTAL_PUZZLES) return;
       getAudioCtx();
       dragging = true;
       startX = e.touches ? e.touches[0].clientX : e.clientX;
@@ -947,7 +885,7 @@
     }
 
     function onDragMove(e) {
-      if (!dragging || stage !== 3) return;
+      if (!dragging || stage !== TOTAL_PUZZLES) return;
       const clientX = e.touches ? e.touches[0].clientX : e.clientX;
       const dx = Math.min(0, Math.max(-getMaxPull(), clientX - startX));
       ribbonHandle.style.transform = `translateX(${dx}px)`;
@@ -958,7 +896,7 @@
         dragging = false;
         ribbonHandle.style.transform = `translateX(${-getMaxPull()}px)`;
         ribbonFill.style.width = "100%";
-        stage = 4;
+        stage = TOTAL_PUZZLES + 1;
         renderStage();
       }
     }
@@ -966,7 +904,7 @@
     function onDragEnd() {
       if (!dragging) return;
       dragging = false;
-      if (stage === 3) resetRibbon();
+      if (stage === TOTAL_PUZZLES) resetRibbon();
     }
 
     ribbonHandle.addEventListener("mousedown", onDragStart);
@@ -990,4 +928,4 @@
     renderStage();
   </script>
 </body>
-</html>
+      </html>
