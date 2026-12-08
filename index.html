@@ -8,139 +8,219 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
     body {
       min-height: 100vh;
+      width: 100%;
       background: radial-gradient(circle at 15% 15%, rgba(251, 191, 36, 0.15), transparent 38%),
                   radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.14), transparent 40%),
                   radial-gradient(circle at top, #1e293b 0%, #070b14 80%);
-      color: #f8fafc; display: flex; align-items: center; justify-content: center;
-      padding: 20px; text-align: center; overflow-x: hidden;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow-x: hidden;
     }
-    .card {
-      position: relative; width: 100%; max-width: 600px;
-      background: linear-gradient(180deg, rgba(15, 23, 42, 0.95), rgba(9, 13, 24, 0.97));
-      border: 1px solid rgba(251, 191, 36, 0.25); border-radius: 26px; padding: 34px 20px 28px;
+
+    /* البداية فقط تكون على شكل مربع في المنتصف */
+    .intro-box {
+      position: relative;
+      width: 100%;
+      max-width: 540px;
+      margin: 20px;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.96), rgba(9, 13, 24, 0.98));
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      border-radius: 26px;
+      padding: 34px 20px 26px;
       box-shadow: 0 25px 65px rgba(0, 0, 0, 0.65);
     }
     .close-x-btn {
-      position: absolute; top: 14px; left: 14px;
-      width: 38px; height: 38px; border-radius: 50%;
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
       border: 1px solid rgba(251, 191, 36, 0.45);
-      background: rgba(30, 41, 59, 0.9); color: #fbbf24;
-      font-size: 1.15rem; font-weight: 900; cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
+      background: rgba(30, 41, 59, 0.9);
+      color: #fbbf24;
+      font-size: 1.15rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       transition: transform 0.15s ease, background 0.2s ease;
     }
     .close-x-btn:hover { background: #fbbf24; color: #0f172a; transform: scale(1.08); }
     .opening-note {
       background: linear-gradient(145deg, rgba(251, 191, 36, 0.16), rgba(56, 189, 248, 0.08));
-      border: 1px solid rgba(251, 191, 36, 0.4); border-radius: 18px; padding: 16px 14px;
-      margin: 12px 0 18px; line-height: 1.8; font-size: 1rem; color: #fefce8;
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      border-radius: 18px;
+      padding: 15px 14px;
+      margin: 10px 0 16px;
+      line-height: 1.8;
+      font-size: 1rem;
+      color: #fefce8;
     }
     .opening-note strong { display: block; color: #fbbf24; font-size: 0.92rem; margin-bottom: 4px; }
     .badge {
-      display: inline-block; padding: 5px 15px; border-radius: 999px;
-      background: rgba(251, 191, 36, 0.16); border: 1px solid rgba(251, 191, 36, 0.35);
-      color: #fbbf24; font-size: 0.85rem; font-weight: 800; margin-bottom: 10px;
+      display: inline-block;
+      padding: 5px 15px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      color: #fbbf24;
+      font-size: 0.85rem;
+      font-weight: 800;
+      margin-bottom: 10px;
     }
     h1 {
-      font-size: 1.65rem; margin-bottom: 6px;
+      font-size: 1.6rem;
+      margin-bottom: 6px;
       background: linear-gradient(90deg, #fffbeb, #fde68a, #f8fafc);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
-    .subtitle { color: #cbd5e1; font-size: 0.92rem; margin-bottom: 18px; }
+    .subtitle { color: #cbd5e1; font-size: 0.9rem; margin-bottom: 16px; }
     .timer { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-    .time-box { background: rgba(30, 41, 59, 0.92); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 12px 6px; }
-    .num { font-size: 1.45rem; font-weight: 800; color: #fbbf24; display: block; }
+    .time-box { background: rgba(30, 41, 59, 0.92); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 11px 6px; }
+    .num { font-size: 1.4rem; font-weight: 800; color: #fbbf24; display: block; }
     .label { font-size: 0.78rem; color: #94a3b8; }
 
-    .stage-screen { display: none; }
-    .stage-screen.show { display: block; animation: popIn 0.35s ease; }
-    @keyframes popIn { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
-    .stage-badge {
-      display: inline-block; padding: 5px 14px; border-radius: 999px;
-      background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.35);
-      color: #7dd3fc; font-size: 0.85rem; font-weight: 800; margin-bottom: 10px;
+    /* كل ما بعد البداية يكون صفحة كاملة بدون مربع محصور */
+    .full-page {
+      display: none;
+      width: 100%;
+      min-height: 100vh;
+      padding: 36px 20px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
     }
-    .puzzle-title { font-size: 1.2rem; font-weight: 800; margin-bottom: 6px; color: #fef08a; }
-    .puzzle-hint { font-size: 0.9rem; color: #cbd5e1; margin-bottom: 16px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; max-width: 290px; margin: 0 auto 12px; }
+    .full-page.show { display: flex; animation: popIn 0.35s ease; }
+    @keyframes popIn { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: scale(1); } }
+
+    .stage-inner { width: 100%; max-width: 560px; }
+    .stage-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      color: #7dd3fc;
+      font-size: 0.88rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .puzzle-title { font-size: 1.3rem; font-weight: 800; margin-bottom: 6px; color: #fef08a; }
+    .puzzle-hint { font-size: 0.94rem; color: #cbd5e1; margin-bottom: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 310px; margin: 0 auto 14px; }
     .tile {
-      aspect-ratio: 1 / 1; border-radius: 16px; border: 1px solid rgba(255,255,255,0.16);
-      background: linear-gradient(145deg, #1e293b, #0f172a); color: #f8fafc;
-      font-size: 1.35rem; font-weight: 800; display: flex; align-items: center; justify-content: center;
-      cursor: pointer; transition: transform 0.12s ease, background 0.15s ease;
+      aspect-ratio: 1 / 1;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: linear-gradient(145deg, #1e293b, #0f172a);
+      color: #f8fafc;
+      font-size: 1.3rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
     }
     .tile.flash { background: linear-gradient(145deg, #fbbf24, #f59e0b); color: #0f172a; transform: scale(1.05); box-shadow: 0 0 18px rgba(251, 191, 36, 0.6); }
-    .tile.solved { background: linear-gradient(145deg, #059669, #065f46); border-color: #34d399; }
+    .tile.solved { background: linear-gradient(145deg, #059669, #065f46); border-color: #34d399; color: #ffffff; }
     .tile.wrong { background: linear-gradient(145deg, #dc2626, #7f1d1d); border-color: #f87171; }
-    .status-msg { min-height: 24px; font-size: 0.92rem; font-weight: 700; color: #38bdf8; margin-top: 8px; }
+    .status-msg { min-height: 24px; font-size: 0.95rem; font-weight: 700; color: #38bdf8; margin-top: 8px; }
     .status-msg.err { color: #f87171; }
     .retry-btn {
-      display: none; margin: 12px auto 0; border: 1px solid rgba(248, 113, 113, 0.65);
-      border-radius: 12px; padding: 10px 22px; font-size: 0.95rem; font-weight: 800;
-      cursor: pointer; background: rgba(185, 28, 28, 0.32); color: #fecaca;
+      display: none;
+      margin: 14px auto 0;
+      border: 1px solid rgba(248, 113, 113, 0.65);
+      border-radius: 12px;
+      padding: 10px 24px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      background: rgba(185, 28, 28, 0.35);
+      color: #fecaca;
     }
     .retry-btn.show { display: inline-block; }
 
-    .gift-stage { display: none; padding: 14px 6px; }
+    .gift-stage { display: none; padding: 16px 8px; }
     .gift-stage.show { display: block; }
-    .gift-drop { font-size: 4.6rem; display: inline-block; margin-bottom: 10px; animation: dropBounce 0.8s ease forwards; }
+    .gift-drop { font-size: 5rem; display: inline-block; margin-bottom: 12px; animation: dropBounce 0.8s ease forwards; }
     @keyframes dropBounce {
       0% { transform: translateY(-180px) scale(0.8); opacity: 0; }
       70% { transform: translateY(8px) scale(1.06); opacity: 1; }
       100% { transform: translateY(0) scale(1); opacity: 1; }
     }
-    .gift-caption { font-size: 1.02rem; font-weight: 700; color: #fde68a; margin-bottom: 16px; }
+    .gift-caption { font-size: 1.05rem; font-weight: 700; color: #fde68a; margin-bottom: 18px; }
     .ribbon-track {
-      position: relative; width: 100%; max-width: 330px; height: 56px; margin: 0 auto;
-      border-radius: 999px; background: #1e293b; border: 1px solid rgba(251, 191, 36, 0.45);
-      overflow: hidden; display: flex; align-items: center; justify-content: center;
-      user-select: none; touch-action: none;
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      height: 58px;
+      margin: 0 auto;
+      border-radius: 999px;
+      background: #1e293b;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      touch-action: none;
     }
     .ribbon-fill { position: absolute; right: 0; top: 0; bottom: 0; width: 0%; background: rgba(251, 191, 36, 0.42); pointer-events: none; }
-    .ribbon-hint-text { font-size: 0.86rem; font-weight: 700; color: #fef08a; pointer-events: none; z-index: 1; }
+    .ribbon-hint-text { font-size: 0.88rem; font-weight: 700; color: #fef08a; pointer-events: none; z-index: 1; }
     .ribbon-handle {
-      position: absolute; right: 4px; top: 4px; width: 48px; height: 48px; border-radius: 999px;
-      background: linear-gradient(145deg, #fbbf24, #f59e0b); color: #0f172a;
-      font-size: 1.2rem; font-weight: 900; display: flex; align-items: center; justify-content: center;
-      cursor: grab; z-index: 2;
+      position: absolute;
+      right: 4px;
+      top: 4px;
+      width: 50px;
+      height: 50px;
+      border-radius: 999px;
+      background: linear-gradient(145deg, #fbbf24, #f59e0b);
+      color: #0f172a;
+      font-size: 1.25rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+      z-index: 2;
     }
 
-    body.full-greeting { padding: 0; background: linear-gradient(180deg, #0b1726 0%, #060b14 100%); }
-    body.full-greeting .card { max-width: 100%; min-height: 100vh; border-radius: 0; border: none; background: transparent; padding: 0; display: flex; box-shadow: none; }
-    .greeting-page { display: none; width: 100%; min-height: 100vh; padding: 32px 20px; flex-direction: column; align-items: center; justify-content: center; }
-    .greeting-page.show { display: flex; animation: popIn 0.5s ease; }
-    .greeting-box {
-      width: 100%; max-width: 720px;
-      background: linear-gradient(155deg, rgba(16, 185, 129, 0.16), rgba(251, 191, 36, 0.08), rgba(15, 23, 42, 0.9));
-      border: 1px solid rgba(52, 211, 153, 0.45); border-radius: 26px; padding: 28px 20px;
-      line-height: 2; color: #ecfdf5; font-size: 1.06rem;
-    }
-    .greeting-box h2 { color: #fef08a; font-size: 1.55rem; margin-bottom: 14px; }
-    .actions-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
-    .btn { border: none; border-radius: 12px; padding: 10px 16px; font-size: 0.9rem; font-weight: 700; cursor: pointer; background: rgba(255,255,255,0.14); color: #f8fafc; }
+    .greeting-content { width: 100%; max-width: 760px; line-height: 2.05; color: #ecfdf5; font-size: 1.1rem; }
+    .greeting-content h2 { color: #fef08a; font-size: 1.7rem; margin-bottom: 16px; }
+    .actions-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 24px; }
+    .btn { border: none; border-radius: 12px; padding: 11px 18px; font-size: 0.92rem; font-weight: 700; cursor: pointer; background: rgba(255,255,255,0.14); color: #f8fafc; }
     .btn.gold { background: #fbbf24; color: #0f172a; }
   </style>
 </head>
 <body>
-  <main class="card">
-    <div id="introCard">
-      <button class="close-x-btn" id="closeIntroBtn" type="button" aria-label="إغلاق وبدء المراحل">✕</button>
-      <section class="opening-note">
-        <strong>رسالتي لك أول ما تنورين الموقعي</strong>
-        <p>اول ما يخلص العد التنازلي راح يفتح (っ’ヮ’c)</p>
-      </section>
-      <div class="badge">8 ديسمبر 2026</div>
-      <h1 id="headline">وصلنا إلى 8 ديسمبر</h1>
-      <p class="subtitle" id="subtext">كل عام وأنتِ بخير — اضغطي على علامة ( ✕ ) فوق عشان نبدأ.</p>
-      <section class="timer">
-        <div class="time-box"><span class="num" id="days">00</span><span class="label">أيام</span></div>
-        <div class="time-box"><span class="num" id="hours">00</span><span class="label">ساعات</span></div>
-        <div class="time-box"><span class="num" id="minutes">00</span><span class="label">دقائق</span></div>
-        <div class="time-box"><span class="num" id="seconds">00</span><span class="label">ثواني</span></div>
-      </section>
+  <!-- البداية فقط على شكل مربع في المنتصف -->
+  <section class="intro-box" id="introBox">
+    <button class="close-x-btn" id="closeIntroBtn" type="button" aria-label="إغلاق وبدء المراحل">✕</button>
+    <div class="opening-note">
+      <strong>رسالتي لك أول ما تنورين الموقعي</strong>
+      <p>اول ما يخلص العد التنازلي راح يفتح (っ’ヮ’c)</p>
     </div>
+    <div class="badge">8 ديسمبر 2026</div>
+    <h1 id="headline">وصلنا إلى 8 ديسمبر</h1>
+    <p class="subtitle" id="subtext">كل عام وأنتِ بخير — اضغطي على علامة ( ✕ ) فوق عشان نبدأ.</p>
+    <div class="timer">
+      <div class="time-box"><span class="num" id="days">00</span><span class="label">أيام</span></div>
+      <div class="time-box"><span class="num" id="hours">00</span><span class="label">ساعات</span></div>
+      <div class="time-box"><span class="num" id="minutes">00</span><span class="label">دقائق</span></div>
+      <div class="time-box"><span class="num" id="seconds">00</span><span class="label">ثواني</span></div>
+    </div>
+  </section>
 
-    <div class="stage-screen" id="stageScreen">
+  <!-- صفحة كاملة للمراحل الـ 11 والهدية -->
+  <section class="full-page" id="stagePage">
+    <div class="stage-inner">
       <div id="puzzleArea">
         <span class="stage-badge" id="stageBadge">المرحلة 1 من 11</span>
         <div class="puzzle-title" id="puzzleTitle"></div>
@@ -160,20 +240,22 @@
         </div>
       </div>
     </div>
+  </section>
 
-    <section class="greeting-page" id="greetingPage">
-      <div class="greeting-box">
-        <h2>بطاقة التهنئة 💌</h2>
-        <p>
-          كل عام وأنتِ بخير يا لينا (›ᴗ‹) وبداية سنة جديدة مليانة بالخير والراحة واللحظات الحلوة اللي تبقى في الذاكرة والله يطول بصداقتنا ولا الله يحرمني من وجهك ياإني افضلك من كل الناس واني مااكلم شخص غيرك لاني ادور شخص يفهمني ويسعدني وانا من النوع اللي يدور على شخص واحد يفهمه ويرتاح معه وانتي اللي احتليتي ذا الشخص والله يثبتكي على ذا الشخص ولا يغير منك شيء لو ادور في دنيا كلها ماالقها زييك والله العظيم إنك احسن شخص عرفته وكل كلمه قلتها بكل جديه ولا اطبل في شيء واتمنى انك تقريها وانتي مبسوطه من اللي قرأتيه يا لينا
-        </p>
-        <div class="actions-row">
-          <button class="btn gold" id="replayTuneBtn" type="button">إعادة صفيرة الاحتفال والنغمة 🎺</button>
-          <button class="btn" id="restartAllBtn" type="button">إعادة من البداية</button>
-        </div>
+  <!-- صفحة كاملة للتهنئة -->
+  <section class="full-page" id="greetingPage">
+    <div class="greeting-content">
+      <h2>بطاقة التهنئة 💌</h2>
+      <p>
+        كل عام وأنتِ بخير يا لينا (›ᴗ‹) وبداية سنة جديدة مليانة بالخير والراحة واللحظات الحلوة اللي تبقى في الذاكرة والله يطول بصداقتنا ولا الله يحرمني من وجهك ياإني افضلك من كل الناس واني مااكلم شخص غيرك لاني ادور شخص يفهمني ويسعدني وانا من النوع اللي يدور على شخص واحد يفهمه ويرتاح معه وانتي اللي احتليتي ذا الشخص والله يثبتكي على ذا الشخص ولا يغير منك شيء لو ادور في دنيا كلها ماالقها زييك والله العظيم إنك احسن شخص عرفته وكل كلمه قلتها بكل جديه ولا اطبل في شيء واتمنى انك تقريها وانتي مبسوطه من اللي قرأتيه يا لينا
+      </p>
+      <div class="actions-row">
+        <button class="btn gold" id="replayTuneBtn" type="button">إعادة لسان الحماة والنغمة 🎉</button>
+        <button class="btn" id="restartAllBtn" type="button">إعادة من البداية</button>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
+  "; b.textContent
     <script>
     let audioCtx = null;
     function getAudioCtx() {
@@ -220,56 +302,47 @@
       osc.start(now); osc.stop(now + 0.38);
     }
 
-    // صوت صفيرة الفيل حقت الاحتفال (Elephant Party Horn)
-    function playElephantPartyHorn() {
+    // صوت لسان الحماة حق الاحتفالات (Party Blowout / Kazoo)
+    function playPartyBlower() {
       const ctx = getAudioCtx();
       if (!ctx) return;
       const now = ctx.currentTime;
 
       const osc = ctx.createOscillator();
-      const subOsc = ctx.createOscillator();
-      const vibrato = ctx.createOscillator();
-      const vibratoGain = ctx.createGain();
+      const flutter = ctx.createOscillator();
+      const flutterGain = ctx.createGain();
       const filter = ctx.createBiquadFilter();
       const gain = ctx.createGain();
 
       osc.type = "sawtooth";
-      osc.frequency.setValueAtTime(240, now);
-      osc.frequency.linearRampToValueAtTime(310, now + 0.14);
-      osc.frequency.exponentialRampToValueAtTime(640, now + 0.52);
-      osc.frequency.exponentialRampToValueAtTime(570, now + 0.68);
+      osc.frequency.setValueAtTime(420, now);
+      osc.frequency.exponentialRampToValueAtTime(1180, now + 0.34);
+      osc.frequency.exponentialRampToValueAtTime(920, now + 0.44);
 
-      subOsc.type = "square";
-      subOsc.frequency.setValueAtTime(120, now);
-      subOsc.frequency.exponentialRampToValueAtTime(320, now + 0.52);
-
-      vibrato.type = "sine";
-      vibrato.frequency.setValueAtTime(22, now);
-      vibratoGain.gain.setValueAtTime(26, now);
-      vibrato.connect(vibratoGain);
-      vibratoGain.connect(osc.frequency);
+      flutter.type = "square";
+      flutter.frequency.setValueAtTime(48, now);
+      flutterGain.gain.setValueAtTime(85, now);
+      flutter.connect(flutterGain);
+      flutterGain.connect(osc.frequency);
 
       filter.type = "bandpass";
-      filter.frequency.setValueAtTime(680, now);
-      filter.frequency.exponentialRampToValueAtTime(1450, now + 0.5);
-      filter.Q.setValueAtTime(2.4, now);
+      filter.frequency.setValueAtTime(1250, now);
+      filter.frequency.exponentialRampToValueAtTime(2600, now + 0.34);
+      filter.Q.setValueAtTime(3.2, now);
 
       gain.gain.setValueAtTime(0.001, now);
-      gain.gain.linearRampToValueAtTime(0.24, now + 0.05);
-      gain.gain.setValueAtTime(0.22, now + 0.48);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.72);
+      gain.gain.linearRampToValueAtTime(0.24, now + 0.03);
+      gain.gain.setValueAtTime(0.22, now + 0.32);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.46);
 
       osc.connect(filter);
-      subOsc.connect(filter);
       filter.connect(gain);
       gain.connect(ctx.destination);
 
-      vibrato.start(now);
+      flutter.start(now);
       osc.start(now);
-      subOsc.start(now);
-      vibrato.stop(now + 0.73);
-      osc.stop(now + 0.73);
-      subOsc.stop(now + 0.73);
+      flutter.stop(now + 0.47);
+      osc.stop(now + 0.47);
     }
 
     function playXylophoneBirthday() {
@@ -300,13 +373,12 @@
     setInterval(updateCountdown, 1000);
 
     const TOTAL_STAGES = 11;
-    let stages = [];
     let stage = 0;
     let timers = [];
 
-    const introCard = document.getElementById("introCard");
+    const introBox = document.getElementById("introBox");
     const closeIntroBtn = document.getElementById("closeIntroBtn");
-    const stageScreen = document.getElementById("stageScreen");
+    const stagePage = document.getElementById("stagePage");
     const stageBadge = document.getElementById("stageBadge");
     const puzzleArea = document.getElementById("puzzleArea");
     const puzzleTitle = document.getElementById("puzzleTitle");
@@ -322,54 +394,14 @@
 
     function clearTimers() { timers.forEach((t) => clearTimeout(t)); timers = []; }
     function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
-    function pickRandomSeq(len) {
-      const arr = [];
-      for (let i = 0; i < len; i++) {
-        let next = randInt(0, 8);
-        if (arr.length > 0 && next === arr[arr.length - 1]) next = (next + 1) % 9;
-        arr.push(next);
-      }
-      return arr;
-    }
-
-    function generateRandomStages() {
-      const list = [];
-      for (let s = 0; s < TOTAL_STAGES; s++) {
-        const modeRoll = randInt(0, 2);
-        if (modeRoll === 0) {
-          const steps = Math.min(8, 3 + Math.floor(s / 2) + randInt(0, 1));
-          list.push({
-            type: "pattern",
-            title: `لغز المربعات ${s + 1}: احفظ النمط`,
-            hint: "احفظ المربعات اللي تضيء وأعد الضغط عليها بنفس الترتيب.",
-            seq: pickRandomSeq(steps)
-          });
-        } else if (modeRoll === 1) {
-          list.push({
-            type: "order",
-            title: `لغز عشوائي ${s + 1}: ترتيب المربعات`,
-            hint: "اضغط على المربعات بالترتيب العشوائي الظاهر أمامك.",
-            nums: [1, 2, 3, 4, 5, 6, 7, 8, 9].sort(() => Math.random() - 0.5)
-          });
-        } else {
-          list.push({
-            type: "star",
-            title: `لغز عشوائي ${s + 1}: أين النجمة؟`,
-            hint: "احفظ مكان النجمة ✦ ثم اضغط عليها بعد ما تختفي!",
-            target: randInt(0, 8)
-          });
-        }
-      }
-      return list;
-    }
+    function shuffleArr(arr) { return [...arr].sort(() => Math.random() - 0.5); }
 
     closeIntroBtn.onclick = () => {
       getAudioCtx();
       playSuccessSound();
-      stages = generateRandomStages();
       stage = 0;
-      introCard.style.display = "none";
-      stageScreen.classList.add("show");
+      introBox.style.display = "none";
+      stagePage.classList.add("show");
       renderStage();
     };
 
@@ -379,33 +411,26 @@
       statusMsg.textContent = "";
       statusMsg.classList.remove("err");
       retryBtn.classList.remove("show");
-      document.body.classList.remove("full-greeting");
       puzzleArea.style.display = "none";
       giftStage.classList.remove("show");
       greetingPage.classList.remove("show");
 
       if (stage < TOTAL_STAGES) {
-        stageScreen.classList.add("show");
+        stagePage.classList.add("show");
         puzzleArea.style.display = "block";
         stageBadge.textContent = `المرحلة ${stage + 1} من ${TOTAL_STAGES}`;
-        const current = stages[stage];
-        puzzleTitle.textContent = current.title;
-        puzzleHint.textContent = current.hint;
-        if (current.type === "pattern") runPatternGrid(current.seq);
-        else if (current.type === "order") runOrderGrid(current.nums);
-        else runStarGrid(current.target);
+        runUniqueStage(stage);
       } else if (stage === TOTAL_STAGES) {
-        stageScreen.classList.add("show");
+        stagePage.classList.add("show");
         giftStage.classList.add("show");
         ribbonHandle.style.transform = "translateX(0px)";
         ribbonFill.style.width = "0%";
         playGiftDropSound();
       } else {
-        stageScreen.classList.remove("show");
-        document.body.classList.add("full-greeting");
+        stagePage.classList.remove("show");
         greetingPage.classList.add("show");
-        playElephantPartyHorn();
-        setTimeout(() => playXylophoneBirthday(), 720);
+        playPartyBlower();
+        setTimeout(() => playXylophoneBirthday(), 500);
       }
     }
 
@@ -424,143 +449,274 @@
       retryBtn.classList.add("show");
     }
 
-    function runPatternGrid(seq) {
-      let idx = 0, locked = true;
-      const tiles = [];
+    function runUniqueStage(idx) {
       const grid = document.createElement("div");
       grid.className = "grid-3";
+      const tiles = [];
 
+      if (idx === 0) {
+        puzzleTitle.textContent = "المرحلة 1: نمط المربعات";
+        puzzleHint.textContent = "احفظ المربعات اللي تضيء وأعد الضغط عليها بنفس الترتيب.";
+        const seq = [0, 4, 8, 2];
+        let step = 0, locked = true;
+        for (let i = 0; i < 9; i++) {
+          const b = document.createElement("button"); b.type = "button"; b.className = "tile"; b.textContent = "✦";
+          b.onclick = () => {
+            getAudioCtx(); if (locked) return;
+            if (i === seq[step]) {
+              playTapSound(560 + step * 40); b.classList.add("flash");
+              timers.push(setTimeout(() => b.classList.remove("flash"), 160));
+              step++;
+              if (step === seq.length) { locked = true; onPuzzleSuccess(tiles); }
+            } else { locked = true; onPuzzleError(b); }
+          };
+          tiles.push(b); grid.appendChild(b);
+        }
+        puzzleBoard.appendChild(grid);
+        statusMsg.textContent = "احفظ النمط...";
+        seq.forEach((c, k) => {
+          timers.push(setTimeout(() => { tiles[c].classList.add("flash"); playTapSound(430 + k * 35); }, k * 500 + 200));
+          timers.push(setTimeout(() => { tiles[c].classList.remove("flash"); }, k * 500 + 480));
+        });
+        timers.push(setTimeout(() => { locked = false; statusMsg.textContent = "أعد النمط بالترتيب"; }, seq.length * 500 + 200));
+        return;
+      }
+
+      if (idx === 1) {
+        puzzleTitle.textContent = "المرحلة 2: النمط العكسي";
+        puzzleHint.textContent = "شاهد النمط ثم اضغط عليه من الآخر للأول (بالعكس)!";
+        const showSeq = [1, 4, 7];
+        const seq = [...showSeq].reverse();
+        let step = 0, locked = true;
+        for (let i = 0; i < 9; i++) {
+          const b = document.createElement("button"); b.type = "button"; b.className = "tile"; b.textContent = "◈";
+          b.onclick = () => {
+            getAudioCtx(); if (locked) return;
+            if (i === seq[step]) {
+              playTapSound(600 + step * 50); b.classList.add("flash");
+              step++;
+              if (step === seq.length) { locked = true; onPuzzleSuccess(tiles); }
+            } else { locked = true; onPuzzleError(b); }
+          };
+          tiles.push(b); grid.appendChild(b);
+        }
+        puzzleBoard.appendChild(grid);
+        showSeq.forEach((c, k) => {
+          timers.push(setTimeout(() => { tiles[c].classList.add("flash"); playTapSound(450 + k * 40); }, k * 520 + 200));
+          timers.push(setTimeout(() => { tiles[c].classList.remove("flash"); }, k * 520 + 480));
+        });
+        timers.push(setTimeout(() => { locked = false; statusMsg.textContent = "اضغطها بالعكس الآن"; }, showSeq.length * 520 + 200));
+        return;
+      }
+
+      if (idx === 2) {
+        puzzleTitle.textContent = "المرحلة 3: تسلسل الأرقام";
+        puzzleHint.textContent = "اضغط على الأرقام بالترتيب من 1 إلى 9.";
+        const nums = shuffleArr([1, 2, 3, 4, 5, 6, 7, 8, 9]);
+        let next = 1, locked = false;
+        nums.forEach((n) => {
+          const b = document.createElement("button"); b.type = "button"; b.className = "tile"; b.textContent = String(n);
+          b.onclick = () => {
+            getAudioCtx(); if (locked) return;
+            if (n === next) {
+              playTapSound(480 + next * 35); b.classList.add("flash"); next++;
+              if (next > 9) { locked = true; onPuzzleSuccess(tiles); }
+            } else { locked = true; onPuzzleError(b); }
+          };
+          tiles.push(b); grid.appendChild(b);
+        });
+        puzzleBoard.appendChild(grid);
+        statusMsg.textContent = "ابدأ بـ 1 ثم 2...";
+        return;
+      }
+
+      if (idx === 3) {
+        puzzleTitle.textContent = "المرحلة 4: زوجي ثم فردي";
+        puzzleHint.textContent = "اضغط الأرقام الزوجية (2، 4، 6، 8) ثم الفردية (1، 3، 5، 7، 9).";
+        const order = [2, 4, 6, 8, 1, 3, 5, 7, 9];
+        const boardNums = shuffleArr(order);
+        let step = 0, locked = false;
+        boardNums.forEach((n) => {
+          const b = document.createElement("button"); b.type = "button"; b.className = "tile"; b.textContent = String(n);
+          b.onclick = () => {
+            getAudioCtx(); if (locked) return;
+            if (n === order[step]) {
+              playTapSound(520 + step * 30); b.classList.add("flash"); step++;
+              if (step === order.length) { locked = true; onPuzzleSuccess(tiles); }
+            } else { locked = true; onPuzzleError(b); }
+          };
+          tiles.push(b); grid.appendChild(b);
+        });
+        puzzleBoard.appendChild(grid);
+        return;
+      }
+
+      if (idx === 4) {
+        puzzleTitle.textContent = "المرحلة 5: النجمة المخفية";
+        puzzleHint.textContent = "احفظ مكان النجمة ★ قبل ما تختفي ثم اضغط عليها.";
+        const target = randInt(0, 8);
+        let locked = true;
+        for (let i = 0; i < 9; i++) {
+          const b = document.createElement("button"); b.type = "button"; b.className = "tile";
+          b.textContent = i === target ? "★" : "·";
+          if (i === target) b.classList.add("flash");
+          b.onclick = () => {
+            getAudioCtx(); if (locked) return;
+            if (i === target) { b.textContent = "★"; locked = true; onPuzzleSuccess(tiles); }
+            else { locked = true; onPuzzleError(b); }
+          };
+          tiles.push(b); grid.appendChild(b);
+        }
+        puzzleBoard.appendChild(grid);
+        statusMsg.textContent = "ركّز في مكان ★...";
+        timers.push(setTimeout(() => {
+          tiles[target].classList.remove("flash");
+          tiles.forEach((t) => { t.textContent = "□"; });
+          locked = false;
+          statusMsg.textContent = "وين كانت النجمة؟";
+        }, 900));
+        return;
+      }
+
+      if (idx === 5) {
+        puzzleTitle.textContent = "المرحلة 6: مجموع 10";
+        puzzleHint.textContent = "اختر رقمين من الشبكة مجموعهم يساوي 10.";
+        const vals = shuffleArr([1, 2, 3, 4, 5, 6, 7, 8, 9]);
+        let first = null, locked = false;
+        vals.forEach((n, i) => {
+          const b = document.createElement("button"); b.type = "button"; b.className = "tile"; b.textContent = String(n);
+          b.onclick = () => {
+            getAudioCtx(); if (locked) return;
+            playTapSound(600);
+            if (first === null) {
+              first = { n, i, b }; b.classList.add("flash");
+              statusMsg.textContent = `اخترت ${n} — اختر الرقم المكمل للـ 10`;
+            } else {
+              if (first.i === i) return;
+              locked = true;
+              if (first.n + n === 10) { b.classList.add("flash"); onPuzzleSuccess([first.b, b]); }
+              else { onPuzzleError(b); }
+            }
+          };
+          tiles.push(b); grid.appendChild(b);
+        });
+        puzzleBoard.appendChild(grid);
+        return;
+      }
+
+      if (idx === 6) {
+        puzzleTitle.textContent = "المرحلة 7: التوأم";
+        puzzleHint.textContent = "اضغط على المربعين اللي فيهم رمز ♥ فقط.";
+        const symbols = shuffleArr(["♥", "♥", "♦", "♣", "♠", "☀", "☾", "☁", "❄"]);
+        let found = 0, locked = false;
+        symbols.forEach((sym) => {
+          const b = document.createElement("button"); b.type = "button"; b.className = "tile"; b.textContent = sym;
+          b.onclick = () => {
+            getAudioCtx(); if (locked || b.classList.contains("flash")) return;
+            if (sym === "♥") {
+              playTapSound(660); b.classList.add("flash"); found++;
+              if (found === 2) { locked = true; onPuzzleSuccess(tiles.filter((t) => t.textContent === "♥")); }
+            } else { locked = true; onPuzzleError(b); }
+          };
+          tiles.push(b); grid.appendChild(b);
+        });
+        puzzleBoard.appendChild(grid);
+        return;
+      }
+
+      if (idx === 7) {
+        puzzleTitle.textContent = "المرحلة 8: سلسلة المربعات";
+        puzzleHint.textContent = "احفظ تسلسل المربعات الـ 5 وأعد الضغط عليه.";
+        const seq = [4, 0, 2, 8, 6];
+        let step = 0, locked = true;
+        for (let i = 0; i < 9; i++) {
+          const b = document.createElement("button"); b.type = "button"; b.className = "tile"; b.textContent = "❖";
+          b.onclick = () => {
+            getAudioCtx(); if (locked) return;
+            if (i === seq[step]) {
+              playTapSound(540 + step * 40); b.classList.add("flash");
+              timers.push(setTimeout(() => b.classList.remove("flash"), 150));
+              step++;
+              if (step === seq.length) { locked = true; onPuzzleSuccess(tiles); }
+            } else { locked = true; onPuzzleError(b); }
+          };
+          tiles.push(b); grid.appendChild(b);
+        }
+        puzzleBoard.appendChild(grid);
+        statusMsg.textContent = "احفظ الـ 5 خطوات...";
+        seq.forEach((c, k) => {
+          timers.push(setTimeout(() => { tiles[c].classList.add("flash"); playTapSound(420 + k * 35); }, k * 470 + 200));
+          timers.push(setTimeout(() => { tiles[c].classList.remove("flash"); }, k * 470 + 440));
+        });
+        timers.push(setTimeout(() => { locked = false; statusMsg.textContent = "أعد النمط الآن"; }, seq.length * 470 + 200));
+        return;
+      }
+
+      if (idx === 8) {
+        puzzleTitle.textContent = "المرحلة 9: العد التنازلي";
+        puzzleHint.textContent = "اضغط على الأرقام من الأكبر للأصغر (من 9 إلى 1).";
+        const nums = shuffleArr([1, 2, 3, 4, 5, 6, 7, 8, 9]);
+        let target = 9, locked = false;
+        nums.forEach((n) => {
+          const b = document.createElement("button"); b.type = "button"; b.className = "tile"; b.textContent = String(n);
+          b.onclick = () => {
+            getAudioCtx(); if (locked) return;
+            if (n === target) {
+              playTapSound(760 - (9 - target) * 35); b.classList.add("flash"); target--;
+              if (target < 1) { locked = true; onPuzzleSuccess(tiles); }
+            } else { locked = true; onPuzzleError(b); }
+          };
+          tiles.push(b); grid.appendChild(b);
+        });
+        puzzleBoard.appendChild(grid);
+        statusMsg.textContent = "ابدأ بالرقم 9...";
+        return;
+      }
+
+      if (idx === 9) {
+        puzzleTitle.textContent = "المرحلة 10: الومضة الجماعية";
+        puzzleHint.textContent = "احفظ المربعات الـ 4 اللي تضيء معاً ثم اضغط عليها بأي ترتيب.";
+        const lit = [0, 2, 6, 8];
+        let picked = 0, locked = true;
+        for (let i = 0; i < 9; i++) {
+          const b = document.createElement("button"); b.type = "button"; b.className = "tile"; b.textContent = "✦";
+          b.onclick = () => {
+            getAudioCtx(); if (locked || b.classList.contains("flash")) return;
+            if (lit.includes(i)) {
+              playTapSound(620 + picked * 45); b.classList.add("flash"); picked++;
+              if (picked === lit.length) { locked = true; onPuzzleSuccess(tiles); }
+            } else { locked = true; onPuzzleError(b); }
+          };
+          tiles.push(b); grid.appendChild(b);
+        }
+        puzzleBoard.appendChild(grid);
+        statusMsg.textContent = "احفظ المربعات المضيئة...";
+        lit.forEach((c) => tiles[c].classList.add("flash"));
+        playSuccessSound();
+        timers.push(setTimeout(() => {
+          lit.forEach((c) => tiles[c].classList.remove("flash"));
+          locked = false;
+          statusMsg.textContent = "اضغط على المربعات الـ 4 اللي أضاءت";
+        }, 1050));
+        return;
+      }
+
+      puzzleTitle.textContent = "المرحلة 11 والأخيرة: مفتاح الهدية";
+      puzzleHint.textContent = "احفظ النمط الأخير من 6 خطوات لتنزل الهدية!";
+      const seq = [1, 5, 7, 3, 4, 8];
+      let step = 0, locked = true;
       for (let i = 0; i < 9; i++) {
-        const b = document.createElement("button");
-        b.type = "button"; b.className = "tile"; b.textContent = "✦";
+        const b = document.createElement("button"); b.type = "button"; b.className = "tile"; b.textContent = "🎁";
         b.onclick = () => {
-          getAudioCtx();
-          if (locked) return;
-          if (i === seq[idx]) {
-            playTapSound(580 + idx * 45);
-            b.classList.add("flash");
-            timers.push(setTimeout(() => b.classList.remove("flash"), 170));
-            idx++;
-            statusMsg.textContent = `أحسنت (${idx} من ${seq.length})`;
-            if (idx === seq.length) { locked = true; onPuzzleSuccess(tiles); }
+          getAudioCtx(); if (locked) return;
+          if (i === seq[step]) {
+            playTapSound(580 + step * 40); b.classList.add("flash");
+            timers.push(setTimeout(() => b.classList.remove("flash"), 140));
+            step++;
+            if (step === seq.length) { locked = true; onPuzzleSuccess(tiles); }
           } else { locked = true; onPuzzleError(b); }
         };
         tiles.push(b); grid.appendChild(b);
       }
       puzzleBoard.appendChild(grid);
-      statusMsg.textContent = "احفظ النمط الآن...";
-      seq.forEach((cell, k) => {
-        timers.push(setTimeout(() => { tiles[cell].classList.add("flash"); playTapSound(440 + k * 35); }, k * 520 + 220));
-        timers.push(setTimeout(() => { tiles[cell].classList.remove("flash"); }, k * 520 + 520));
-      });
-      timers.push(setTimeout(() => { locked = false; statusMsg.textContent = "دورك — أعد النمط بالترتيب"; }, seq.length * 520 + 220));
-    }
-
-    function runOrderGrid(nums) {
-      let nextNum = 1, locked = false;
-      const tiles = [];
-      const grid = document.createElement("div");
-      grid.className = "grid-3";
-      nums.forEach((n) => {
-        const b = document.createElement("button");
-        b.type = "button"; b.className = "tile"; b.textContent = String(n);
-        b.onclick = () => {
-          getAudioCtx();
-          if (locked) return;
-          if (n === nextNum) {
-            playTapSound(500 + nextNum * 35);
-            b.classList.add("flash");
-            nextNum++;
-            statusMsg.textContent = `الترتيب: ${nextNum - 1} من 9`;
-            if (nextNum > 9) { locked = true; onPuzzleSuccess(tiles); }
-          } else { locked = true; onPuzzleError(b); }
-        };
-        tiles.push(b); grid.appendChild(b);
-      });
-      puzzleBoard.appendChild(grid);
-      statusMsg.textContent = "ابدأ بالرقم 1 ثم 2 وهكذا...";
-    }
-
-    function runStarGrid(target) {
-      let locked = true;
-      const tiles = [];
-      const grid = document.createElement("div");
-      grid.className = "grid-3";
-      for (let i = 0; i < 9; i++) {
-        const b = document.createElement("button");
-        b.type = "button"; b.className = "tile";
-        b.textContent = i === target ? "✦" : "·";
-        if (i === target) b.classList.add("flash");
-        b.onclick = () => {
-          getAudioCtx();
-          if (locked) return;
-          if (i === target) { b.textContent = "✦"; locked = true; onPuzzleSuccess(tiles); }
-          else { locked = true; onPuzzleError(b); }
-        };
-        tiles.push(b); grid.appendChild(b);
-      }
-      puzzleBoard.appendChild(grid);
-      statusMsg.textContent = "احفظ مكان النجمة...";
-      timers.push(setTimeout(() => {
-        tiles[target].classList.remove("flash");
-        tiles.forEach((t) => { t.textContent = "▪"; });
-        locked = false;
-        statusMsg.textContent = "اضغط على المربع اللي كانت فيه النجمة";
-      }, 950));
-    }
-
-    retryBtn.onclick = () => { playTapSound(460); renderStage(); };
-
-    let dragging = false, startX = 0;
-    const maxPull = () => Math.max(40, (ribbonTrack.clientWidth || 320) - (ribbonHandle.clientWidth || 48) - 8);
-    const onStart = (e) => {
-      if (stage !== TOTAL_STAGES) return;
-      getAudioCtx(); dragging = true;
-      startX = e.touches ? e.touches[0].clientX : e.clientX;
-      playTapSound(640);
-    };
-    const onMove = (e) => {
-      if (!dragging || stage !== TOTAL_STAGES) return;
-      const x = e.touches ? e.touches[0].clientX : e.clientX;
-      const dx = Math.min(0, Math.max(-maxPull(), x - startX));
-      ribbonHandle.style.transform = `translateX(${dx}px)`;
-      const pct = Math.min(100, Math.round((Math.abs(dx) / maxPull()) * 100));
-      ribbonFill.style.width = `${pct}%`;
-      if (Math.abs(dx) >= maxPull() * 0.84) {
-        dragging = false;
-        ribbonHandle.style.transform = `translateX(${-maxPull()}px)`;
-        ribbonFill.style.width = "100%";
-        stage = TOTAL_STAGES + 1;
-        renderStage();
-      }
-    };
-    const onEnd = () => {
-      if (!dragging) return;
-      dragging = false;
-      if (stage === TOTAL_STAGES) {
-        ribbonHandle.style.transform = "translateX(0px)";
-        ribbonFill.style.width = "0%";
-      }
-    };
-
-    ribbonHandle.addEventListener("mousedown", onStart);
-    ribbonHandle.addEventListener("touchstart", onStart, { passive: true });
-    window.addEventListener("mousemove", onMove);
-    window.addEventListener("touchmove", onMove, { passive: true });
-    window.addEventListener("mouseup", onEnd);
-    window.addEventListener("touchend", onEnd);
-
-    document.getElementById("replayTuneBtn").onclick = () => {
-      playElephantPartyHorn();
-      setTimeout(() => playXylophoneBirthday(), 720);
-    };
-    document.getElementById("restartAllBtn").onclick = () => {
-      playTapSound(480);
-      document.body.classList.remove("full-greeting");
-      greetingPage.classList.remove("show");
-      stageScreen.classList.remove("show");
-      introCard.style.display = "block";
-    };
-  </script>
-</body>
-</html>
+      statusMsg.textContent = "النمط الأخير — ركّز جيد
