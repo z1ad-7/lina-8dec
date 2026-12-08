@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>8 ديسمبر — لينا</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; -webkit-tap-highlight-color: transparent; }
     body {
       min-height: 100vh;
       width: 100%;
@@ -28,27 +28,29 @@
       background: linear-gradient(180deg, rgba(15, 23, 42, 0.96), rgba(9, 13, 24, 0.98));
       border: 1px solid rgba(251, 191, 36, 0.28);
       border-radius: 26px;
-      padding: 36px 20px 26px;
+      padding: 44px 20px 26px;
       box-shadow: 0 25px 65px rgba(0, 0, 0, 0.65);
     }
     .close-x-btn {
       position: absolute;
       top: 14px;
       left: 14px;
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
-      border: 1px solid rgba(251, 191, 36, 0.55);
-      background: rgba(30, 41, 59, 0.95);
+      border: 1px solid rgba(251, 191, 36, 0.65);
+      background: rgba(30, 41, 59, 0.98);
       color: #fbbf24;
-      font-size: 1.2rem;
+      font-size: 1.25rem;
       font-weight: 900;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      z-index: 20;
+      z-index: 999;
+      pointer-events: auto;
       touch-action: manipulation;
+      outline: none;
     }
     .close-x-btn:active { background: #fbbf24; color: #0f172a; transform: scale(0.95); }
     .opening-note {
@@ -56,7 +58,7 @@
       border: 1px solid rgba(251, 191, 36, 0.4);
       border-radius: 18px;
       padding: 15px 14px;
-      margin: 10px 0 16px;
+      margin: 8px 0 16px;
       line-height: 1.8;
       font-size: 1rem;
       color: #fefce8;
@@ -125,6 +127,7 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      outline: none;
       transition: transform 0.12s ease, background 0.15s ease;
     }
     .tile.flash { background: linear-gradient(145deg, #fbbf24, #f59e0b); color: #0f172a; transform: scale(1.05); box-shadow: 0 0 18px rgba(251, 191, 36, 0.6); }
@@ -143,6 +146,7 @@
       cursor: pointer;
       background: rgba(185, 28, 28, 0.35);
       color: #fecaca;
+      outline: none;
     }
     .retry-btn.show { display: inline-block; }
 
@@ -194,13 +198,13 @@
     .greeting-content { width: 100%; max-width: 760px; line-height: 2.05; color: #ecfdf5; font-size: 1.1rem; }
     .greeting-content h2 { color: #fef08a; font-size: 1.7rem; margin-bottom: 16px; }
     .actions-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 24px; }
-    .btn { border: none; border-radius: 12px; padding: 11px 18px; font-size: 0.92rem; font-weight: 700; cursor: pointer; background: rgba(255,255,255,0.14); color: #f8fafc; }
+    .btn { border: none; border-radius: 12px; padding: 11px 18px; font-size: 0.92rem; font-weight: 700; cursor: pointer; background: rgba(255,255,255,0.14); color: #f8fafc; outline: none; }
     .btn.gold { background: #fbbf24; color: #0f172a; }
   </style>
 </head>
 <body>
   <section class="intro-box" id="introBox">
-    <button class="close-x-btn" id="closeIntroBtn" type="button" aria-label="إغلاق وبدء المراحل">✕</button>
+    <button class="close-x-btn" id="closeIntroBtn" type="button" aria-label="إغلاق وبدء المراحل" onclick="window.__startLinaStages && window.__startLinaStages()">✕</button>
     <div class="opening-note">
       <strong>رسالتي لك أول ما تنورين الموقعي</strong>
       <p>اول ما يخلص العد التنازلي راح يفتح (っ’ヮ’c)</p>
@@ -414,6 +418,7 @@
         renderStage();
       }
 
+      window.__startLinaStages = openStagesFromIntro;
       if (closeIntroBtn) {
         closeIntroBtn.addEventListener("click", openStagesFromIntro);
       }
@@ -699,5 +704,3 @@
                 playTapSound(620 + picked * 45); b.classList.add("flash"); picked++;
                 if (picked === lit.length) { locked = true; onPuzzleSuccess(tiles); }
               } else { locked = true; onPuzzleError(b); }
-            };
-            tiles.push(b); grid.appendChild(b);
